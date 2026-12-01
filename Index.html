@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Jazba '26 — Live Scoreboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0d12;
+      --gold-primary: #f5b800;
+      --gold-bright: #ffe066;
+      --gold-glow: rgba(245, 184, 0, 0.4);
+      --red-primary: #e53935;
+      --red-bright: #ff6b6b;
+      --red-glow: rgba(229, 57, 53, 0.4);
+      --text-muted: #8b95a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #1b2232 0%, var(--bg-dark) 75%);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.8vh 3vw 2vh;
+      user-select: none;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .header-right {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #e2e8f0;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .event-title {
+      text-align: center;
+    }
+
+    .event-title h1 {
+      font-size: clamp(1.3rem, 3vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #ffffff 20%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .event-title p {
+      font-size: clamp(0.58rem, 1.3vw, 0.78rem);
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .fs-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
+
+    .fs-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 2.2vw;
+      flex: 1;
+      min-height: 0;
+      margin: 1.2vh 0;
+    }
+
+    .team-card {
+      position: relative;
+      height: 100%;
+      max-height: 67vh;
+      background: linear-gradient(165deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 100%);
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.4vh 2vw 2.2vh;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .team-card.gold {
+      border: 2px solid rgba(245, 184, 0, 0.45);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(245, 184, 0, 0.06);
+    }
+
+    .team-card.red {
+      border: 2px solid rgba(229, 57, 53, 0.45);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(229, 57, 53, 0.06);
+    }
+
+    .team-card.gold.flash {
+      box-shadow: 0 0 75px var(--gold-glow), inset 0 0 75px var(--gold-glow);
+      transform: scale(1.012);
+    }
+
+    .team-card.red.flash {
+      box-shadow: 0 0 75px var(--red-glow), inset 0 0 75px var(--red-glow);
+      transform: scale(1.012);
+    }
+
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+    }
+
+    .gold .top-bar {
+      background: linear-gradient(90deg, #b45309, var(--gold-primary), var(--gold-bright), var(--gold-primary), #b45309);
+    }
+
+    .red .top-bar {
+      background: linear-gradient(90deg, #7f1d1d, var(--red-primary), var(--red-bright), var(--red-primary), #7f1d1d);
+    }
+
+    .team-name {
+      font-size: clamp(1.15rem, 2.5vw, 2.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .gold .team-name {
+      color: var(--gold-bright);
+      text-shadow: 0 4px 24px rgba(245, 184, 0, 0.35);
+    }
+
+    .red .team-name {
+      color: var(--red-bright);
+      text-shadow: 0 4px 24px rgba(229, 57, 53, 0.35);
+    }
+
+    .score-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8vh;
+    }
+
+    .score-value {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(5.5rem, 17vw, 15.5rem);
+      font-weight: 700;
+      line-height: 0.9;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .gold .score-value {
+      background: linear-gradient(180deg, #fffbeb 15%, var(--gold-primary) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 10px 25px rgba(245, 184, 0, 0.25));
+    }
+
+    .red .score-value {
+      background: linear-gradient(180deg, #fff1f2 15%, var(--red-primary) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 10px 25px rgba(229, 57, 53, 0.25));
+    }
+
+    .team-status {
+      font-size: clamp(0.68rem, 1.1vw, 0.95rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    .gold .team-status.leading {
+      background: rgba(245, 184, 0, 0.18);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 184, 0, 0.4);
+    }
+
+    .red .team-status.leading {
+      background: rgba(229, 57, 53, 0.18);
+      color: var(--red-bright);
+      border: 1px solid rgba(229, 57, 53, 0.4);
+    }
+
+    .cheer-zone {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      position: relative;
+      z-index: 4;
+    }
+
+    .cheer-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 1rem;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: clamp(0.8rem, 1.3vw, 1.05rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, box-shadow 0.2s ease, filter 0.15s ease;
+    }
+
+    .cheer-btn:active {
+      transform: scale(0.95);
+    }
+
+    .gold .cheer-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+      color: #1c1300;
+      box-shadow: 0 6px 20px rgba(245, 184, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .red .cheer-btn {
+      background: linear-gradient(135deg, #dc2626 0%, #f87171 50%, #b91c1c 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(229, 57, 53, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .cheer-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .cheer-count-pill {
+      background: rgba(0, 0, 0, 0.28);
+      color: #ffffff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .combo-tag {
+      position: absolute;
+      top: -24px;
+      right: 10px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      transform: translateY(6px) scale(0.9);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    .combo-tag.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .float-particle {
+      position: absolute;
+      font-weight: 900;
+      font-size: 1.25rem;
+      pointer-events: none;
+      z-index: 10;
+      animation: floatUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.75); }
+      60% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-95px) scale(1.25); }
+    }
+
+    .vs-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #161b26;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      z-index: 5;
+    }
+
+    footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .bars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5vw;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: clamp(0.62rem, 1.1vw, 0.74rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .momentum-track {
+      width: 100%;
+      height: 11px;
+      background: #1e2430;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      padding: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bar-gold {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #d97706, var(--gold-bright));
+      border-radius: 999px 0 0 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-red {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, var(--red-bright), #b91c1c);
+      border-radius: 0 999px 999px 0;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(0.65rem, 1.3vw, 0.76rem);
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      body {
+        padding: 1.4vh 4vw 1.6vh;
+      }
+
+      .live-badge {
+        font-size: clamp(0.72rem, 2.6vw, 1.2rem);
+        padding: 0.55vh 2.2vw;
+      }
+
+      .event-title h1 {
+        font-size: clamp(1.25rem, 5vw, 2.6rem);
+      }
+
+      .event-title p {
+        font-size: clamp(0.58rem, 1.9vw, 1rem);
+      }
+
+      .fs-btn {
+        font-size: clamp(0.72rem, 2.4vw, 1.1rem);
+        padding: 0.55vh 2.2vw;
+      }
+
+      .arena {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        margin: 1vh 0;
+      }
+
+      .team-card {
+        width: 100%;
+        flex: 1;
+        max-height: none;
+        border-radius: 4vw;
+        padding: 1.4vh 4vw 1.6vh;
+        justify-content: space-between;
+      }
+
+      .team-name {
+        font-size: clamp(1.15rem, 4.8vw, 2.4rem);
+      }
+
+      .score-block {
+        gap: 0.4vh;
+      }
+
+      .score-value {
+        font-size: clamp(4.2rem, 12.5vh, 13rem);
+      }
+
+      .team-status {
+        font-size: clamp(0.66rem, 2.4vw, 1.1rem);
+        padding: 0.4vh 2.8vw;
+      }
+
+      .cheer-zone {
+        max-width: 100%;
+      }
+
+      .cheer-btn {
+        padding: 1.1vh 3.5vw;
+        border-radius: 3vw;
+        font-size: clamp(0.82rem, 3.2vw, 1.35rem);
+      }
+
+      .cheer-count-pill {
+        font-size: clamp(0.9rem, 3.5vw, 1.5rem);
+        padding: 0.35vh 2.5vw;
+      }
+
+      .vs-badge {
+        width: clamp(38px, 9.5vw, 68px);
+        height: clamp(38px, 9.5vw, 68px);
+        font-size: clamp(0.78rem, 2.6vw, 1.3rem);
+        margin: -1.8vh auto;
+        background: #0f131c;
+        border: 2px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .bars-grid {
+        grid-template-columns: 1fr;
+        gap: 0.6vh;
+      }
+
+      .bar-header {
+        font-size: clamp(0.62rem, 2.2vw, 1rem);
+      }
+
+      .momentum-track {
+        height: clamp(9px, 1.1vh, 16px);
+      }
+
+      .footer-meta {
+        font-size: clamp(0.65rem, 2.2vw, 1rem);
+      }
+
+      .desktop-hint {
+        display: none;
+      }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) {
+      body {
+        padding: 1.2vh 2.5vw;
+      }
+      .event-title p, .desktop-hint {
+        display: none;
+      }
+      .event-title h1 {
+        font-size: 1.15rem;
+      }
+      .arena {
+        margin: 0.8vh 0;
+        gap: 1.5vw;
+      }
+      .team-card {
+        padding: 1.2vh 1.5vw;
+        border-radius: 16px;
+      }
+      .team-name {
+        font-size: 1rem;
+      }
+      .score-value {
+        font-size: clamp(3.2rem, 26vh, 5.5rem);
+      }
+      .team-status {
+        font-size: 0.62rem;
+        padding: 0.2rem 0.6rem;
+      }
+      .cheer-btn {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.75rem;
+      }
+      .vs-badge {
+        width: 34px;
+        height: 34px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        <span>LIVE</span>
+      </div>
+    </div>
+    <div class="event-title">
+      <h1>Jazba '26</h1>
+      <p>House Championship</p>
+    </div>
+    <div class="header-right">
+      <button class="fs-btn" id="fsBtn" onclick="toggleFullscreen()">Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="arena">
+    <section class="team-card gold" id="cardA">
+      <div class="top-bar"></div>
+      <div class="team-name" id="nameA">Golden Stallion</div>
+      <div class="score-block">
+        <div class="score-value" id="scoreA">0</div>
+        <div class="team-status" id="statusA">SYNCING...</div>
+      </div>
+      <div class="cheer-zone">
+        <span class="combo-tag" id="comboA">2X COMBO!</span>
+        <button class="cheer-btn" onclick="tapCheer('A')">
+          <span class="cheer-label">🔥 CHEER STALLION</span>
+          <span class="cheer-count-pill" id="cheersA">0</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="vs-badge">VS</div>
+
+    <section class="team-card red" id="cardB">
+      <div class="top-bar"></div>
+      <div class="team-name" id="nameB">Red Mustang</div>
+      <div class="score-block">
+        <div class="score-value" id="scoreB">0</div>
+        <div class="team-status" id="statusB">SYNCING...</div>
+      </div>
+      <div class="cheer-zone">
+        <span class="combo-tag" id="comboB">2X COMBO!</span>
+        <button class="cheer-btn" onclick="tapCheer('B')">
+          <span class="cheer-label">🔥 CHEER MUSTANG</span>
+          <span class="cheer-count-pill" id="cheersB">0</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="bars-grid">
+      <div class="bar-group">
+        <div class="bar-header">
+          <span>Official Points</span>
+          <span id="pointsPctLabel">50% — 50%</span>
+        </div>
+        <div class="momentum-track">
+          <div class="bar-gold" id="barGold"></div>
+          <div class="bar-red" id="barRed"></div>
+        </div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-header">
+          <span>Crowd Cheer Battle</span>
+          <span id="cheersPctLabel">50% — 50%</span>
+        </div>
+        <div class="momentum-track">
+          <div class="bar-gold" id="cheerBarGold"></div>
+          <div class="bar-red" id="cheerBarRed"></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span id="syncText">Connecting to live sheet...</span>
+      <span class="desktop-hint">Tap Cheer buttons to boost your house!</span>
+    </div>
+  </footer>
+
+  <script>
+    // Your Google Apps Script Web App (/exec) URL
+    var API_URL = 'https://script.google.com/macros/s/AKfycbzffZFzQaA89s5pbrtFKxHdnZWgHpS_ovj2HUp8yW3hbFrJErQy3-nLk3f-RVK3kLUE/exec';
+
+    var currentA = null;
+    var currentB = null;
+    var serverCheersA = 0;
+    var serverCheersB = 0;
+
+    var pendingA = 0;
+    var pendingB = 0;
+    var inFlightA = 0;
+    var inFlightB = 0;
+    var flushTimer = null;
+
+    var comboCountA = 0;
+    var comboCountB = 0;
+    var comboTimerA = null;
+    var comboTimerB = null;
+
+    function formatNum(n) {
+      return Number(n || 0).toLocaleString();
+    }
+
+    function animateNumber(el, start, end, duration) {
+      duration = duration || 650;
+      if (start === end) {
+        el.textContent = end;
+        return;
+      }
+      var startTime = performance.now();
+      function update(now) {
+        var progress = Math.min((now - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(start + (end - start) * eased);
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = end;
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    function flashCard(cardId) {
+      var card = document.getElementById(cardId);
+      card.classList.remove('flash');
+      void card.offsetWidth;
+      card.classList.add('flash');
+      setTimeout(function() { card.classList.remove('flash'); }, 550);
+    }
+
+    function spawnParticle(cardId, house) {
+      var card = document.getElementById(cardId);
+      var icons = house === 'A' ? ['🔥', '⚡', '🏆', '+1'] : ['🔥', '💥', '❤️', '+1'];
+      var icon = icons[Math.floor(Math.random() * icons.length)];
+      var el = document.createElement('div');
+      el.className = 'float-particle';
+      el.textContent = icon;
+      el.style.color = house === 'A' ? '#ffe066' : '#ff6b6b';
+      el.style.left = (20 + Math.random() * 60) + '%';
+      el.style.bottom = '18%';
+      card.appendChild(el);
+      setTimeout(function() { el.remove(); }, 860);
+    }
+
+    function updateCheerUI() {
+      var dispA = serverCheersA + pendingA + inFlightA;
+      var dispB = serverCheersB + pendingB + inFlightB;
+
+      document.getElementById('cheersA').textContent = formatNum(dispA);
+      document.getElementById('cheersB').textContent = formatNum(dispB);
+
+      var totalCheers = dispA + dispB;
+      var cheerPctA = totalCheers === 0 ? 50 : Math.round((dispA / totalCheers) * 100);
+      var cheerPctB = 100 - cheerPctA;
+
+      document.getElementById('cheerBarGold').style.width = cheerPctA + '%';
+      document.getElementById('cheerBarRed').style.width = cheerPctB + '%';
+      document.getElementById('cheersPctLabel').textContent = cheerPctA + '% — ' + cheerPctB + '%';
+    }
+
+    function renderScores(data) {
+      if (!data || data.error) {
+        document.getElementById('syncText').textContent =
+          'Error: ' + (data ? data.error : 'No data');
+        return;
+      }
+
+      document.getElementById('nameA').textContent = data.teamA;
+      document.getElementById('nameB').textContent = data.teamB;
+
+      var elA = document.getElementById('scoreA');
+      var elB = document.getElementById('scoreB');
+
+      if (currentA === null) {
+        elA.textContent = data.scoreA;
+        elB.textContent = data.scoreB;
+      } else {
+        if (data.scoreA !== currentA) {
+          animateNumber(elA, currentA, data.scoreA);
+          flashCard('cardA');
+        }
+        if (data.scoreB !== currentB) {
+          animateNumber(elB, currentB, data.scoreB);
+          flashCard('cardB');
+        }
+      }
+
+      currentA = data.scoreA;
+      currentB = data.scoreB;
+
+      if (typeof data.cheersA === 'number') {
+        serverCheersA = Math.max(serverCheersA, data.cheersA);
+      }
+      if (typeof data.cheersB === 'number') {
+        serverCheersB = Math.max(serverCheersB, data.cheersB);
+      }
+      updateCheerUI();
+
+      var statusA = document.getElementById('statusA');
+      var statusB = document.getElementById('statusB');
+      var diff = Math.abs(data.scoreA - data.scoreB);
+
+      statusA.classList.remove('leading');
+      statusB.classList.remove('leading');
+
+      if (data.scoreA > data.scoreB) {
+        statusA.textContent = 'LEADING BY ' + diff + ' PTS';
+        statusA.classList.add('leading');
+        statusB.textContent = 'TRAILING BY ' + diff + ' PTS';
+      } else if (data.scoreB > data.scoreA) {
+        statusB.textContent = 'LEADING BY ' + diff + ' PTS';
+        statusB.classList.add('leading');
+        statusA.textContent = 'TRAILING BY ' + diff + ' PTS';
+      } else {
+        statusA.textContent = 'SCORES TIED';
+        statusB.textContent = 'SCORES TIED';
+      }
+
+      var total = data.scoreA + data.scoreB;
+      var pctA = total === 0 ? 50 : Math.round((data.scoreA / total) * 100);
+      var pctB = 100 - pctA;
+      document.getElementById('barGold').style.width = pctA + '%';
+      document.getElementById('barRed').style.width = pctB + '%';
+      document.getElementById('pointsPctLabel').textContent = pctA + '% — ' + pctB + '%';
+
+      var nowStr = new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      document.getElementById('syncText').textContent = 'Last synced: ' + nowStr;
+    }
+
+    function tapCheer(house) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(12); } catch (e) {}
+      }
+
+      if (house === 'A') {
+        pendingA++;
+        comboCountA++;
+        flashCard('cardA');
+        spawnParticle('cardA', 'A');
+        var tagA = document.getElementById('comboA');
+        if (comboCountA >= 2) {
+          tagA.textContent = comboCountA >= 10 ? comboCountA + 'X ON FIRE!' : comboCountA + 'X COMBO!';
+          tagA.classList.add('active');
+        }
+        clearTimeout(comboTimerA);
+        comboTimerA = setTimeout(function() {
+          comboCountA = 0;
+          tagA.classList.remove('active');
+        }, 1200);
+      } else {
+        pendingB++;
+        comboCountB++;
+        flashCard('cardB');
+        spawnParticle('cardB', 'B');
+        var tagB = document.getElementById('comboB');
+        if (comboCountB >= 2) {
+          tagB.textContent = comboCountB >= 10 ? comboCountB + 'X ON FIRE!' : comboCountB + 'X COMBO!';
+          tagB.classList.add('active');
+        }
+        clearTimeout(comboTimerB);
+        comboTimerB = setTimeout(function() {
+          comboCountB = 0;
+          tagB.classList.remove('active');
+        }, 1200);
+      }
+
+      updateCheerUI();
+
+      if (!flushTimer) {
+        flushTimer = setTimeout(flushCheers, 1200);
+      }
+    }
+
+    window.handleCheerAckA = function(data) {
+      inFlightA = 0;
+      renderScores(data);
+    };
+
+    window.handleCheerAckB = function(data) {
+      inFlightB = 0;
+      renderScores(data);
+    };
+
+    function sendCheerBatch(house, count) {
+      var cbName = house === 'A' ? 'handleCheerAckA' : 'handleCheerAckB';
+      var scriptId = 'cheer-req-' + house + '-' + Date.now();
+      var s = document.createElement('script');
+      s.id = scriptId;
+      s.src = API_URL + '?action=cheer&house=' + house + '&count=' + count +
+              '&callback=' + cbName + '&t=' + Date.now();
+      s.onload = s.onerror = function() {
+        setTimeout(function() {
+          var el = document.getElementById(scriptId);
+          if (el) el.remove();
+        }, 500);
+      };
+      document.body.appendChild(s);
+    }
+
+    function flushCheers() {
+      flushTimer = null;
+
+      if (pendingA > 0 && inFlightA === 0) {
+        var sendA = Math.min(30, pendingA);
+        pendingA -= sendA;
+        inFlightA = sendA;
+        sendCheerBatch('A', sendA);
+      }
+
+      if (pendingB > 0 && inFlightB === 0) {
+        var sendB = Math.min(30, pendingB);
+        pendingB -= sendB;
+        inFlightB = sendB;
+        sendCheerBatch('B', sendB);
+      }
+
+      if (pendingA > 0 || pendingB > 0) {
+        flushTimer = setTimeout(flushCheers, 1200);
+      }
+    }
+
+    window.handleLiveScores = function(data) {
+      renderScores(data);
+    };
+
+    function pollScores() {
+      var oldAs = document.getElementById('as-poll');
+      if (oldAs) oldAs.remove();
+      var asScript = document.createElement('script');
+      asScript.id = 'as-poll';
+      asScript.src = API_URL + '?callback=handleLiveScores&t=' + Date.now();
+      document.body.appendChild(asScript);
+    }
+
+    function toggleFullscreen() {
+      var el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(function() {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(function() {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
+
+    var rootEl = document.documentElement;
+    if (!rootEl.requestFullscreen && !rootEl.webkitRequestFullscreen) {
+      document.getElementById('fsBtn').style.display = 'none';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+    });
+
+    // Fetch scores immediately on page load, then every 3 seconds
+    pollScores();
+    setInterval(pollScores, 3000);
+  </script>
+</body>
+</html>
