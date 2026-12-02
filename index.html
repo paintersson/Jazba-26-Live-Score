@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="theme-color" id="metaThemeColor" content="#0b0d12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Jazba '26 — Live Scoreboard</title>
@@ -11,15 +11,226 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #0b0d12;
-      --gold-primary: #f5b800;
-      --gold-bright: #ffe066;
-      --gold-glow: rgba(245, 184, 0, 0.4);
-      --red-primary: #e53935;
-      --red-bright: #ff6b6b;
-      --red-glow: rgba(229, 57, 53, 0.4);
+    /* ================= THEME 1: DARK (DEFAULT) ================= */
+    :root,
+    [data-theme="dark"] {
+      --bg-canvas: radial-gradient(circle at 50% 0%, #1b2232 0%, #0b0d12 75%);
+      --bg-solid: #0b0d12;
+      --text-main: #ffffff;
       --text-muted: #8b95a5;
+      --title-gradient: linear-gradient(180deg, #ffffff 20%, #a5b4fc 100%);
+
+      --pill-bg: rgba(255, 255, 255, 0.07);
+      --pill-border: rgba(255, 255, 255, 0.15);
+      --pill-text: #e2e8f0;
+      --pill-hover: rgba(255, 255, 255, 0.16);
+      --live-dot: #22c55e;
+
+      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 100%);
+      --card-border-width: 2px;
+
+      /* Gold Team */
+      --gold-border: rgba(245, 184, 0, 0.45);
+      --gold-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(245, 184, 0, 0.06);
+      --gold-flash: 0 0 75px rgba(245, 184, 0, 0.42), inset 0 0 75px rgba(245, 184, 0, 0.42);
+      --gold-bar-top: linear-gradient(90deg, #b45309, #f5b800, #ffe066, #f5b800, #b45309);
+      --gold-name: #ffe066;
+      --gold-name-shadow: 0 4px 24px rgba(245, 184, 0, 0.35);
+      --gold-score-grad: linear-gradient(180deg, #fffbeb 15%, #f5b800 95%);
+      --gold-score-shadow: drop-shadow(0 10px 25px rgba(245, 184, 0, 0.25));
+      --gold-lead-bg: rgba(245, 184, 0, 0.18);
+      --gold-lead-text: #ffe066;
+      --gold-lead-border: rgba(245, 184, 0, 0.45);
+      --gold-btn-bg: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+      --gold-btn-text: #1c1300;
+      --gold-btn-shadow: 0 6px 20px rgba(245, 184, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      --gold-count-bg: rgba(0, 0, 0, 0.28);
+      --gold-count-text: #ffffff;
+      --gold-track-fill: linear-gradient(90deg, #d97706, #ffe066);
+      --gold-particle: #ffe066;
+
+      /* Red Team */
+      --red-border: rgba(229, 57, 53, 0.45);
+      --red-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(229, 57, 53, 0.06);
+      --red-flash: 0 0 75px rgba(229, 57, 53, 0.42), inset 0 0 75px rgba(229, 57, 53, 0.42);
+      --red-bar-top: linear-gradient(90deg, #7f1d1d, #e53935, #ff6b6b, #e53935, #7f1d1d);
+      --red-name: #ff6b6b;
+      --red-name-shadow: 0 4px 24px rgba(229, 57, 53, 0.35);
+      --red-score-grad: linear-gradient(180deg, #fff1f2 15%, #e53935 95%);
+      --red-score-shadow: drop-shadow(0 10px 25px rgba(229, 57, 53, 0.25));
+      --red-lead-bg: rgba(229, 57, 53, 0.18);
+      --red-lead-text: #ff6b6b;
+      --red-lead-border: rgba(229, 57, 53, 0.45);
+      --red-btn-bg: linear-gradient(135deg, #dc2626 0%, #f87171 50%, #b91c1c 100%);
+      --red-btn-text: #ffffff;
+      --red-btn-shadow: 0 6px 20px rgba(229, 57, 53, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      --red-count-bg: rgba(0, 0, 0, 0.28);
+      --red-count-text: #ffffff;
+      --red-track-fill: linear-gradient(90deg, #ff6b6b, #b91c1c);
+      --red-particle: #ff6b6b;
+
+      --status-neutral-bg: rgba(255, 255, 255, 0.06);
+      --status-neutral-text: #cbd5e1;
+      --status-neutral-border: transparent;
+
+      --vs-bg: #161b26;
+      --vs-mobile-bg: #0f131c;
+      --vs-border: rgba(255, 255, 255, 0.16);
+      --vs-text: #94a3b8;
+
+      --track-bg: #1e2430;
+      --track-border: rgba(255, 255, 255, 0.1);
+      --combo-bg: #22c55e;
+      --combo-text: #052e16;
+    }
+
+    /* ================= THEME 2: LIGHT (DAYLIGHT / PHONE) ================= */
+    [data-theme="light"] {
+      --bg-canvas: radial-gradient(circle at 50% 0%, #ffffff 0%, #eef2f7 80%);
+      --bg-solid: #eef2f7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --title-gradient: linear-gradient(180deg, #0f172a 20%, #334155 100%);
+
+      --pill-bg: #ffffff;
+      --pill-border: #cbd5e1;
+      --pill-text: #1e293b;
+      --pill-hover: #f1f5f9;
+      --live-dot: #16a34a;
+
+      --card-bg: #ffffff;
+      --card-border-width: 2px;
+
+      --gold-border: rgba(217, 119, 6, 0.45);
+      --gold-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), inset 0 0 40px rgba(245, 158, 11, 0.05);
+      --gold-flash: 0 0 0 4px rgba(245, 158, 11, 0.45), 0 16px 40px rgba(217, 119, 6, 0.25);
+      --gold-bar-top: linear-gradient(90deg, #b45309, #f59e0b, #fbbf24, #f59e0b, #b45309);
+      --gold-name: #b45309;
+      --gold-name-shadow: none;
+      --gold-score-grad: linear-gradient(180deg, #92400e 10%, #d97706 95%);
+      --gold-score-shadow: drop-shadow(0 6px 14px rgba(217, 119, 6, 0.18));
+      --gold-lead-bg: #fef3c7;
+      --gold-lead-text: #92400e;
+      --gold-lead-border: #f59e0b;
+      --gold-btn-bg: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #d97706 100%);
+      --gold-btn-text: #1c1300;
+      --gold-btn-shadow: 0 6px 18px rgba(217, 119, 6, 0.3);
+      --gold-count-bg: rgba(15, 23, 42, 0.16);
+      --gold-count-text: #0f172a;
+      --gold-track-fill: linear-gradient(90deg, #d97706, #f59e0b);
+      --gold-particle: #b45309;
+
+      --red-border: rgba(220, 38, 38, 0.4);
+      --red-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), inset 0 0 40px rgba(239, 68, 68, 0.04);
+      --red-flash: 0 0 0 4px rgba(220, 38, 38, 0.4), 0 16px 40px rgba(220, 38, 38, 0.22);
+      --red-bar-top: linear-gradient(90deg, #991b1b, #dc2626, #f87171, #dc2626, #991b1b);
+      --red-name: #b91c1c;
+      --red-name-shadow: none;
+      --red-score-grad: linear-gradient(180deg, #7f1d1d 10%, #dc2626 95%);
+      --red-score-shadow: drop-shadow(0 6px 14px rgba(220, 38, 38, 0.18));
+      --red-lead-bg: #fee2e2;
+      --red-lead-text: #991b1b;
+      --red-lead-border: #ef4444;
+      --red-btn-bg: linear-gradient(135deg, #dc2626 0%, #ef4444 55%, #b91c1c 100%);
+      --red-btn-text: #ffffff;
+      --red-btn-shadow: 0 6px 18px rgba(220, 38, 38, 0.3);
+      --red-count-bg: rgba(0, 0, 0, 0.24);
+      --red-count-text: #ffffff;
+      --red-track-fill: linear-gradient(90deg, #ef4444, #b91c1c);
+      --red-particle: #b91c1c;
+
+      --status-neutral-bg: #f1f5f9;
+      --status-neutral-text: #334155;
+      --status-neutral-border: #cbd5e1;
+
+      --vs-bg: #ffffff;
+      --vs-mobile-bg: #ffffff;
+      --vs-border: #cbd5e1;
+      --vs-text: #334155;
+
+      --track-bg: #cbd5e1;
+      --track-border: #94a3b8;
+      --combo-bg: #16a34a;
+      --combo-text: #ffffff;
+    }
+
+    /* ================= THEME 3: INVERTED HIGH-CONTRAST B&W (OUTDOOR TV) ================= */
+    [data-theme="bw"] {
+      --bg-canvas: #ffffff;
+      --bg-solid: #ffffff;
+      --text-main: #000000;
+      --text-muted: #000000;
+      --title-gradient: linear-gradient(180deg, #000000 0%, #000000 100%);
+
+      --pill-bg: #ffffff;
+      --pill-border: #000000;
+      --pill-text: #000000;
+      --pill-hover: #000000;
+      --live-dot: #000000;
+
+      --card-bg: #ffffff;
+      --card-border-width: 3px;
+
+      /* Pure Monochrome Gold Card (White Surface, Black Ink) */
+      --gold-border: #000000;
+      --gold-shadow: none;
+      --gold-flash: 0 0 0 5px #000000;
+      --gold-bar-top: #000000;
+      --gold-name: #000000;
+      --gold-name-shadow: none;
+      --gold-score-grad: linear-gradient(180deg, #000000 0%, #000000 100%);
+      --gold-score-shadow: none;
+      --gold-lead-bg: #000000;
+      --gold-lead-text: #ffffff;
+      --gold-lead-border: #000000;
+      --gold-btn-bg: #000000;
+      --gold-btn-text: #ffffff;
+      --gold-btn-shadow: none;
+      --gold-count-bg: #ffffff;
+      --gold-count-text: #000000;
+      --gold-track-fill: #000000;
+      --gold-particle: #000000;
+
+      /* Pure Monochrome Red Card (White Surface, Black Ink) */
+      --red-border: #000000;
+      --red-shadow: none;
+      --red-flash: 0 0 0 5px #000000;
+      --red-bar-top: #000000;
+      --red-name: #000000;
+      --red-name-shadow: none;
+      --red-score-grad: linear-gradient(180deg, #000000 0%, #000000 100%);
+      --red-score-shadow: none;
+      --red-lead-bg: #000000;
+      --red-lead-text: #ffffff;
+      --red-lead-border: #000000;
+      --red-btn-bg: #000000;
+      --red-btn-text: #ffffff;
+      --red-btn-shadow: none;
+      --red-count-bg: #ffffff;
+      --red-count-text: #000000;
+      /* High-contrast diagonal stripe pattern for the right bar on white track */
+      --red-track-fill: repeating-linear-gradient(
+        -45deg,
+        #000000,
+        #000000 5px,
+        #ffffff 5px,
+        #ffffff 10px
+      );
+      --red-particle: #000000;
+
+      --status-neutral-bg: #ffffff;
+      --status-neutral-text: #000000;
+      --status-neutral-border: #000000;
+
+      --vs-bg: #000000;
+      --vs-mobile-bg: #000000;
+      --vs-border: #000000;
+      --vs-text: #ffffff;
+
+      --track-bg: #ffffff;
+      --track-border: #000000;
+      --combo-bg: #000000;
+      --combo-text: #ffffff;
     }
 
     * {
@@ -30,8 +241,9 @@
     }
 
     body {
-      background: radial-gradient(circle at 50% 0%, #1b2232 0%, var(--bg-dark) 75%);
-      color: #ffffff;
+      background: var(--bg-canvas);
+      background-color: var(--bg-solid);
+      color: var(--text-main);
       font-family: 'Montserrat', sans-serif;
       height: 100vh;
       height: 100dvh;
@@ -42,6 +254,7 @@
       justify-content: space-between;
       padding: 1.8vh 3vw 2vh;
       user-select: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     header {
@@ -60,29 +273,35 @@
     .header-right {
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--pill-bg);
+      border: 1.5px solid var(--pill-border);
       padding: 0.38rem 0.85rem;
       border-radius: 999px;
       font-size: clamp(0.7rem, 1.8vw, 0.85rem);
       font-weight: 800;
       letter-spacing: 0.12em;
-      color: #e2e8f0;
+      color: var(--pill-text);
     }
 
     .live-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
+      background: var(--live-dot);
+      box-shadow: 0 0 10px var(--live-dot);
       animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    [data-theme="bw"] .live-dot {
+      box-shadow: none;
     }
 
     @keyframes pulseDot {
@@ -100,7 +319,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       line-height: 1.05;
-      background: linear-gradient(180deg, #ffffff 20%, #a5b4fc 100%);
+      background: var(--title-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -111,24 +330,29 @@
       color: var(--text-muted);
       text-transform: uppercase;
       margin-top: 2px;
+      font-weight: 700;
     }
 
-    .fs-btn {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #cbd5e1;
-      padding: 0.42rem 0.85rem;
+    .hdr-btn {
+      background: var(--pill-bg);
+      border: 1.5px solid var(--pill-border);
+      color: var(--pill-text);
+      padding: 0.42rem 0.8rem;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
-    .fs-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
+    .hdr-btn:hover {
+      background: var(--pill-hover);
+    }
+
+    [data-theme="bw"] .hdr-btn:hover {
       color: #ffffff;
     }
 
@@ -146,7 +370,7 @@
       position: relative;
       height: 100%;
       max-height: 67vh;
-      background: linear-gradient(165deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 100%);
+      background: var(--card-bg);
       border-radius: 26px;
       display: flex;
       flex-direction: column;
@@ -154,26 +378,26 @@
       justify-content: space-between;
       padding: 2.4vh 2vw 2.2vh;
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
     .team-card.gold {
-      border: 2px solid rgba(245, 184, 0, 0.45);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(245, 184, 0, 0.06);
+      border: var(--card-border-width) solid var(--gold-border);
+      box-shadow: var(--gold-shadow);
     }
 
     .team-card.red {
-      border: 2px solid rgba(229, 57, 53, 0.45);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(229, 57, 53, 0.06);
+      border: var(--card-border-width) solid var(--red-border);
+      box-shadow: var(--red-shadow);
     }
 
     .team-card.gold.flash {
-      box-shadow: 0 0 75px var(--gold-glow), inset 0 0 75px var(--gold-glow);
+      box-shadow: var(--gold-flash);
       transform: scale(1.012);
     }
 
     .team-card.red.flash {
-      box-shadow: 0 0 75px var(--red-glow), inset 0 0 75px var(--red-glow);
+      box-shadow: var(--red-flash);
       transform: scale(1.012);
     }
 
@@ -182,15 +406,15 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 7px;
+      height: 8px;
     }
 
     .gold .top-bar {
-      background: linear-gradient(90deg, #b45309, var(--gold-primary), var(--gold-bright), var(--gold-primary), #b45309);
+      background: var(--gold-bar-top);
     }
 
     .red .top-bar {
-      background: linear-gradient(90deg, #7f1d1d, var(--red-primary), var(--red-bright), var(--red-primary), #7f1d1d);
+      background: var(--red-bar-top);
     }
 
     .team-name {
@@ -202,13 +426,13 @@
     }
 
     .gold .team-name {
-      color: var(--gold-bright);
-      text-shadow: 0 4px 24px rgba(245, 184, 0, 0.35);
+      color: var(--gold-name);
+      text-shadow: var(--gold-name-shadow);
     }
 
     .red .team-name {
-      color: var(--red-bright);
-      text-shadow: 0 4px 24px rgba(229, 57, 53, 0.35);
+      color: var(--red-name);
+      text-shadow: var(--red-name-shadow);
     }
 
     .score-block {
@@ -228,17 +452,17 @@
     }
 
     .gold .score-value {
-      background: linear-gradient(180deg, #fffbeb 15%, var(--gold-primary) 95%);
+      background: var(--gold-score-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 10px 25px rgba(245, 184, 0, 0.25));
+      filter: var(--gold-score-shadow);
     }
 
     .red .score-value {
-      background: linear-gradient(180deg, #fff1f2 15%, var(--red-primary) 95%);
+      background: var(--red-score-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 10px 25px rgba(229, 57, 53, 0.25));
+      filter: var(--red-score-shadow);
     }
 
     .team-status {
@@ -248,21 +472,22 @@
       text-transform: uppercase;
       padding: 0.35rem 1rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      color: #cbd5e1;
+      background: var(--status-neutral-bg);
+      color: var(--status-neutral-text);
+      border: 1.5px solid var(--status-neutral-border);
       text-align: center;
     }
 
     .gold .team-status.leading {
-      background: rgba(245, 184, 0, 0.18);
-      color: var(--gold-bright);
-      border: 1px solid rgba(245, 184, 0, 0.4);
+      background: var(--gold-lead-bg);
+      color: var(--gold-lead-text);
+      border: 1.5px solid var(--gold-lead-border);
     }
 
     .red .team-status.leading {
-      background: rgba(229, 57, 53, 0.18);
-      color: var(--red-bright);
-      border: 1px solid rgba(229, 57, 53, 0.4);
+      background: var(--red-lead-bg);
+      color: var(--red-lead-text);
+      border: 1.5px solid var(--red-lead-border);
     }
 
     .cheer-zone {
@@ -284,7 +509,7 @@
       gap: 0.6rem;
       padding: 0.65rem 1rem;
       border-radius: 14px;
-      border: none;
+      border: 2px solid transparent;
       font-family: inherit;
       font-weight: 900;
       font-size: clamp(0.8rem, 1.3vw, 1.05rem);
@@ -292,7 +517,7 @@
       text-transform: uppercase;
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 0.08s ease, box-shadow 0.2s ease, filter 0.15s ease;
+      transition: transform 0.08s ease, box-shadow 0.2s ease;
     }
 
     .cheer-btn:active {
@@ -300,15 +525,19 @@
     }
 
     .gold .cheer-btn {
-      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
-      color: #1c1300;
-      box-shadow: 0 6px 20px rgba(245, 184, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      background: var(--gold-btn-bg);
+      color: var(--gold-btn-text);
+      box-shadow: var(--gold-btn-shadow);
     }
 
     .red .cheer-btn {
-      background: linear-gradient(135deg, #dc2626 0%, #f87171 50%, #b91c1c 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 20px rgba(229, 57, 53, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      background: var(--red-btn-bg);
+      color: var(--red-btn-text);
+      box-shadow: var(--red-btn-shadow);
+    }
+
+    [data-theme="bw"] .cheer-btn {
+      border-color: #000000;
     }
 
     .cheer-label {
@@ -318,8 +547,6 @@
     }
 
     .cheer-count-pill {
-      background: rgba(0, 0, 0, 0.28);
-      color: #ffffff;
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
       font-family: 'Oswald', sans-serif;
@@ -328,12 +555,23 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .gold .cheer-count-pill {
+      background: var(--gold-count-bg);
+      color: var(--gold-count-text);
+    }
+
+    .red .cheer-count-pill {
+      background: var(--red-count-bg);
+      color: var(--red-count-text);
+    }
+
     .combo-tag {
       position: absolute;
       top: -24px;
       right: 10px;
-      background: #22c55e;
-      color: #052e16;
+      background: var(--combo-bg);
+      color: var(--combo-text);
+      border: 1.5px solid var(--combo-text);
       font-weight: 900;
       font-size: 0.72rem;
       padding: 2px 8px;
@@ -369,17 +607,21 @@
       width: 54px;
       height: 54px;
       border-radius: 50%;
-      background: #161b26;
-      border: 2px solid rgba(255, 255, 255, 0.14);
+      background: var(--vs-bg);
+      border: 2.5px solid var(--vs-border);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 0.95rem;
       letter-spacing: 0.08em;
-      color: var(--text-muted);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      color: var(--vs-text);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
       z-index: 5;
+    }
+
+    [data-theme="bw"] .vs-badge {
+      box-shadow: none;
     }
 
     footer {
@@ -413,19 +655,19 @@
 
     .momentum-track {
       width: 100%;
-      height: 11px;
-      background: #1e2430;
+      height: 12px;
+      background: var(--track-bg);
       border-radius: 999px;
       overflow: hidden;
       display: flex;
       padding: 2px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1.5px solid var(--track-border);
     }
 
     .bar-gold {
       height: 100%;
       width: 50%;
-      background: linear-gradient(90deg, #d97706, var(--gold-bright));
+      background: var(--gold-track-fill);
       border-radius: 999px 0 0 999px;
       transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -433,7 +675,7 @@
     .bar-red {
       height: 100%;
       width: 50%;
-      background: linear-gradient(90deg, var(--red-bright), #b91c1c);
+      background: var(--red-track-fill);
       border-radius: 0 999px 999px 0;
       transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -443,31 +685,41 @@
       justify-content: space-between;
       align-items: center;
       font-size: clamp(0.65rem, 1.3vw, 0.76rem);
+      font-weight: 600;
       color: var(--text-muted);
       letter-spacing: 0.06em;
     }
 
+    /* Portrait Phone Layout */
     @media (max-aspect-ratio: 1/1) {
       body {
         padding: 1.4vh 4vw 1.6vh;
       }
 
       .live-badge {
-        font-size: clamp(0.72rem, 2.6vw, 1.2rem);
-        padding: 0.55vh 2.2vw;
+        font-size: clamp(0.68rem, 2.5vw, 1.1rem);
+        padding: 0.5vh 2vw;
       }
 
       .event-title h1 {
-        font-size: clamp(1.25rem, 5vw, 2.6rem);
+        font-size: clamp(1.2rem, 4.8vw, 2.5rem);
       }
 
       .event-title p {
-        font-size: clamp(0.58rem, 1.9vw, 1rem);
+        font-size: clamp(0.55rem, 1.8vw, 0.95rem);
       }
 
-      .fs-btn {
-        font-size: clamp(0.72rem, 2.4vw, 1.1rem);
-        padding: 0.55vh 2.2vw;
+      .header-right {
+        gap: 1.4vw;
+      }
+
+      .hdr-btn {
+        font-size: clamp(0.68rem, 2.3vw, 1.05rem);
+        padding: 0.5vh 2vw;
+      }
+
+      .fs-label {
+        display: none;
       }
 
       .arena {
@@ -524,8 +776,7 @@
         height: clamp(38px, 9.5vw, 68px);
         font-size: clamp(0.78rem, 2.6vw, 1.3rem);
         margin: -1.8vh auto;
-        background: #0f131c;
-        border: 2px solid rgba(255, 255, 255, 0.22);
+        background: var(--vs-mobile-bg);
       }
 
       .bars-grid {
@@ -538,7 +789,7 @@
       }
 
       .momentum-track {
-        height: clamp(9px, 1.1vh, 16px);
+        height: clamp(10px, 1.2vh, 16px);
       }
 
       .footer-meta {
@@ -550,6 +801,7 @@
       }
     }
 
+    /* Mobile Landscape Layout */
     @media (max-height: 520px) and (orientation: landscape) {
       body {
         padding: 1.2vh 2.5vw;
@@ -604,7 +856,8 @@
       <p>House Championship</p>
     </div>
     <div class="header-right">
-      <button class="fs-btn" id="fsBtn" onclick="toggleFullscreen()">Fullscreen</button>
+      <button class="hdr-btn" id="themeBtn" onclick="cycleTheme()" title="Switch Theme">◐ Auto</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullscreen()" title="Fullscreen">⛶ <span class="fs-label">Fullscreen</span></button>
     </div>
   </header>
 
@@ -619,7 +872,7 @@
       <div class="cheer-zone">
         <span class="combo-tag" id="comboA">2X COMBO!</span>
         <button class="cheer-btn" onclick="tapCheer('A')">
-          <span class="cheer-label">🔥 CHEER STALLION</span>
+          <span class="cheer-label"><span class="cheer-icon">🔥</span> CHEER STALLION</span>
           <span class="cheer-count-pill" id="cheersA">0</span>
         </button>
       </div>
@@ -637,7 +890,7 @@
       <div class="cheer-zone">
         <span class="combo-tag" id="comboB">2X COMBO!</span>
         <button class="cheer-btn" onclick="tapCheer('B')">
-          <span class="cheer-label">🔥 CHEER MUSTANG</span>
+          <span class="cheer-label"><span class="cheer-icon">🔥</span> CHEER MUSTANG</span>
           <span class="cheer-count-pill" id="cheersB">0</span>
         </button>
       </div>
@@ -669,14 +922,94 @@
     </div>
     <div class="footer-meta">
       <span id="syncText">Connecting to live sheet...</span>
-      <span class="desktop-hint">Tap Cheer buttons to boost your house!</span>
+      <span class="desktop-hint">Shortcuts: [T] Theme • [F] Fullscreen</span>
     </div>
   </footer>
 
   <script>
-    // Your Google Apps Script Web App (/exec) URL
-    var API_URL = 'https://script.google.com/macros/s/AKfycbzffZFzQaA89s5pbrtFKxHdnZWgHpS_ovj2HUp8yW3hbFrJErQy3-nLk3f-RVK3kLUE/exec';
+    var boot = window.BOOT_DATA || {};
+    var API_URL = boot.apiUrl || 'https://script.google.com/macros/s/AKfycbzffZFzQaA89s5pbrtFKxHdnZWgHpS_ovj2HUp8yW3hbFrJErQy3-nLk3f-RVK3kLUE/exec';
 
+    /* ================= THEME ENGINE (AUTO / LIGHT / DARK / INVERTED B&W TV) ================= */
+    var THEME_ORDER = ['auto', 'light', 'dark', 'bw'];
+    var THEME_LABELS = {
+      auto: '◐ Auto',
+      light: '☀ Light',
+      dark: '☾ Dark',
+      bw: '◑ B&W TV'
+    };
+    var THEME_META_COLORS = {
+      dark: '#0b0d12',
+      light: '#eef2f7',
+      bw: '#ffffff'
+    };
+
+    var selectedThemeMode = 'auto';
+    var systemLightQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+    function getResolvedTheme(mode) {
+      if (mode === 'auto') {
+        return (systemLightQuery && systemLightQuery.matches) ? 'light' : 'dark';
+      }
+      return mode;
+    }
+
+    function applyTheme(mode) {
+      selectedThemeMode = THEME_ORDER.indexOf(mode) !== -1 ? mode : 'auto';
+      var resolved = getResolvedTheme(selectedThemeMode);
+
+      document.documentElement.setAttribute('data-theme', resolved);
+
+      var metaTag = document.getElementById('metaThemeColor');
+      if (metaTag) {
+        metaTag.setAttribute('content', THEME_META_COLORS[resolved] || '#0b0d12');
+      }
+
+      var btn = document.getElementById('themeBtn');
+      if (btn) {
+        btn.textContent = THEME_LABELS[selectedThemeMode];
+      }
+
+      var icons = document.querySelectorAll('.cheer-icon');
+      for (var i = 0; i < icons.length; i++) {
+        icons[i].textContent = (resolved === 'bw') ? '⚡' : '🔥';
+      }
+    }
+
+    function cycleTheme() {
+      var idx = THEME_ORDER.indexOf(selectedThemeMode);
+      var next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+      try { localStorage.setItem('jazba26_theme', next); } catch (e) {}
+      applyTheme(next);
+    }
+
+    (function initTheme() {
+      var urlMode = null;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        urlMode = params.get('theme');
+      } catch (e) {}
+
+      var savedMode = null;
+      try {
+        savedMode = localStorage.getItem('jazba26_theme');
+      } catch (e) {}
+
+      applyTheme(urlMode || savedMode || 'auto');
+
+      if (systemLightQuery) {
+        var onSystemChange = function() {
+          if (selectedThemeMode === 'auto') applyTheme('auto');
+        };
+        if (systemLightQuery.addEventListener) {
+          systemLightQuery.addEventListener('change', onSystemChange);
+        } else if (systemLightQuery.addListener) {
+          systemLightQuery.addListener(onSystemChange);
+        }
+      }
+    })();
+
+    /* ================= LIVE SCORE & CHEER ENGINE ================= */
     var currentA = null;
     var currentB = null;
     var serverCheersA = 0;
@@ -727,12 +1060,15 @@
 
     function spawnParticle(cardId, house) {
       var card = document.getElementById(cardId);
-      var icons = house === 'A' ? ['🔥', '⚡', '🏆', '+1'] : ['🔥', '💥', '❤️', '+1'];
+      var resolved = getResolvedTheme(selectedThemeMode);
+      var icons = (resolved === 'bw')
+        ? ['+1', '⚡', '★', '+1']
+        : (house === 'A' ? ['🔥', '⚡', '🏆', '+1'] : ['🔥', '💥', '❤️', '+1']);
       var icon = icons[Math.floor(Math.random() * icons.length)];
       var el = document.createElement('div');
       el.className = 'float-particle';
       el.textContent = icon;
-      el.style.color = house === 'A' ? '#ffe066' : '#ff6b6b';
+      el.style.color = 'var(--' + (house === 'A' ? 'gold' : 'red') + '-particle)';
       el.style.left = (20 + Math.random() * 60) + '%';
       el.style.bottom = '18%';
       card.appendChild(el);
@@ -950,10 +1286,15 @@
     }
 
     document.addEventListener('keydown', function(e) {
-      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      var key = e.key.toLowerCase();
+      if (key === 'f') toggleFullscreen();
+      if (key === 't') cycleTheme();
     });
 
-    // Fetch scores immediately on page load, then every 3 seconds
+    if (boot.initial) {
+      renderScores(boot.initial);
+    }
+
     pollScores();
     setInterval(pollScores, 3000);
   </script>
