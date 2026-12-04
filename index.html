@@ -38,6 +38,9 @@
       --gold-name-shadow: 0 4px 24px rgba(245, 184, 0, 0.35);
       --gold-score-grad: linear-gradient(180deg, #fffbeb 15%, #f5b800 95%);
       --gold-score-shadow: drop-shadow(0 10px 25px rgba(245, 184, 0, 0.25));
+      --gold-tile-bg: linear-gradient(180deg, rgba(245, 184, 0, 0.22) 0%, rgba(180, 83, 9, 0.28) 100%);
+      --gold-tile-border: rgba(245, 184, 0, 0.65);
+      --gold-tile-text: #ffe066;
       --gold-lead-bg: rgba(245, 184, 0, 0.18);
       --gold-lead-text: #ffe066;
       --gold-lead-border: rgba(245, 184, 0, 0.45);
@@ -58,6 +61,9 @@
       --red-name-shadow: 0 4px 24px rgba(229, 57, 53, 0.35);
       --red-score-grad: linear-gradient(180deg, #fff1f2 15%, #e53935 95%);
       --red-score-shadow: drop-shadow(0 10px 25px rgba(229, 57, 53, 0.25));
+      --red-tile-bg: linear-gradient(180deg, rgba(229, 57, 53, 0.22) 0%, rgba(127, 29, 29, 0.28) 100%);
+      --red-tile-border: rgba(229, 57, 53, 0.65);
+      --red-tile-text: #ff6b6b;
       --red-lead-bg: rgba(229, 57, 53, 0.18);
       --red-lead-text: #ff6b6b;
       --red-lead-border: rgba(229, 57, 53, 0.45);
@@ -82,6 +88,9 @@
       --track-border: rgba(255, 255, 255, 0.1);
       --combo-bg: #22c55e;
       --combo-text: #052e16;
+      --toast-bg: rgba(15, 23, 42, 0.94);
+      --toast-text: #f8fafc;
+      --toast-border: rgba(255, 255, 255, 0.22);
     }
 
     /* ================= THEME 2: LIGHT (DAYLIGHT / PHONE) ================= */
@@ -109,6 +118,9 @@
       --gold-name-shadow: none;
       --gold-score-grad: linear-gradient(180deg, #92400e 10%, #d97706 95%);
       --gold-score-shadow: drop-shadow(0 6px 14px rgba(217, 119, 6, 0.18));
+      --gold-tile-bg: #fef3c7;
+      --gold-tile-border: #f59e0b;
+      --gold-tile-text: #92400e;
       --gold-lead-bg: #fef3c7;
       --gold-lead-text: #92400e;
       --gold-lead-border: #f59e0b;
@@ -128,6 +140,9 @@
       --red-name-shadow: none;
       --red-score-grad: linear-gradient(180deg, #7f1d1d 10%, #dc2626 95%);
       --red-score-shadow: drop-shadow(0 6px 14px rgba(220, 38, 38, 0.18));
+      --red-tile-bg: #fee2e2;
+      --red-tile-border: #ef4444;
+      --red-tile-text: #991b1b;
       --red-lead-bg: #fee2e2;
       --red-lead-text: #991b1b;
       --red-lead-border: #ef4444;
@@ -152,6 +167,9 @@
       --track-border: #94a3b8;
       --combo-bg: #16a34a;
       --combo-text: #ffffff;
+      --toast-bg: #0f172a;
+      --toast-text: #ffffff;
+      --toast-border: #334155;
     }
 
     /* ================= THEME 3: INVERTED HIGH-CONTRAST B&W (OUTDOOR TV) ================= */
@@ -180,6 +198,9 @@
       --gold-name-shadow: none;
       --gold-score-grad: linear-gradient(180deg, #000000 0%, #000000 100%);
       --gold-score-shadow: none;
+      --gold-tile-bg: #000000;
+      --gold-tile-border: #000000;
+      --gold-tile-text: #ffffff;
       --gold-lead-bg: #000000;
       --gold-lead-text: #ffffff;
       --gold-lead-border: #000000;
@@ -200,6 +221,9 @@
       --red-name-shadow: none;
       --red-score-grad: linear-gradient(180deg, #000000 0%, #000000 100%);
       --red-score-shadow: none;
+      --red-tile-bg: #000000;
+      --red-tile-border: #000000;
+      --red-tile-text: #ffffff;
       --red-lead-bg: #000000;
       --red-lead-text: #ffffff;
       --red-lead-border: #000000;
@@ -208,7 +232,6 @@
       --red-btn-shadow: none;
       --red-count-bg: #ffffff;
       --red-count-text: #000000;
-      /* High-contrast diagonal stripe pattern for the right bar on white track */
       --red-track-fill: repeating-linear-gradient(
         -45deg,
         #000000,
@@ -231,6 +254,9 @@
       --track-border: #000000;
       --combo-bg: #000000;
       --combo-text: #ffffff;
+      --toast-bg: #000000;
+      --toast-text: #ffffff;
+      --toast-border: #000000;
     }
 
     * {
@@ -311,6 +337,8 @@
 
     .event-title {
       text-align: center;
+      touch-action: manipulation;
+      cursor: default;
     }
 
     .event-title h1 {
@@ -439,30 +467,70 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 0.8vh;
     }
 
     .score-value {
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(5.5rem, 17vw, 15.5rem);
+      font-size: clamp(5.8rem, 18vw, 16.5rem);
       font-weight: 700;
-      line-height: 0.9;
+      line-height: 0.92;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.045em;
     }
 
-    .gold .score-value {
+    .score-clear {
+      display: inline-block;
+    }
+
+    .gold .score-clear {
       background: var(--gold-score-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: var(--gold-score-shadow);
     }
 
-    .red .score-value {
+    .red .score-clear {
       background: var(--red-score-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: var(--red-score-shadow);
+    }
+
+    /* Full-scale Mystery Vault Tiles (exact Oswald digit width & cap-height) */
+    .mystery-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1em;
+      width: 0.46em;
+      height: 0.76em;
+      border-radius: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .mystery-q {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 0.46em;
+      line-height: 1;
+    }
+
+    .gold .mystery-tile {
+      background: var(--gold-tile-bg);
+      border: 3px solid var(--gold-tile-border);
+      color: var(--gold-tile-text);
+    }
+
+    .red .mystery-tile {
+      background: var(--red-tile-bg);
+      border: 3px solid var(--red-tile-border);
+      color: var(--red-tile-text);
     }
 
     .team-status {
@@ -618,10 +686,37 @@
       color: var(--vs-text);
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
       z-index: 5;
+      touch-action: manipulation;
+      cursor: default;
     }
 
     [data-theme="bw"] .vs-badge {
       box-shadow: none;
+    }
+
+    .secret-toast {
+      position: fixed;
+      bottom: 7vh;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      border: 1.5px solid var(--toast-border);
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .secret-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     footer {
@@ -748,7 +843,7 @@
       }
 
       .score-value {
-        font-size: clamp(4.2rem, 12.5vh, 13rem);
+        font-size: clamp(4.5rem, 13.5vh, 14rem);
       }
 
       .team-status {
@@ -851,7 +946,7 @@
         <span>LIVE</span>
       </div>
     </div>
-    <div class="event-title">
+    <div class="event-title" onclick="handleSecretTap()">
       <h1>Jazba '26</h1>
       <p>House Championship</p>
     </div>
@@ -866,8 +961,8 @@
       <div class="top-bar"></div>
       <div class="team-name" id="nameA">Golden Stallion</div>
       <div class="score-block">
-        <div class="score-value" id="scoreA">0</div>
-        <div class="team-status" id="statusA">SYNCING...</div>
+        <div class="score-value" id="scoreA"><span class="mystery-tile"><span class="mystery-q">?</span></span><span class="mystery-tile"><span class="mystery-q">?</span></span></div>
+        <div class="team-status" id="statusA" style="display:none;">SYNCING...</div>
       </div>
       <div class="cheer-zone">
         <span class="combo-tag" id="comboA">2X COMBO!</span>
@@ -878,14 +973,14 @@
       </div>
     </section>
 
-    <div class="vs-badge">VS</div>
+    <div class="vs-badge" onclick="handleSecretTap()">VS</div>
 
     <section class="team-card red" id="cardB">
       <div class="top-bar"></div>
       <div class="team-name" id="nameB">Red Mustang</div>
       <div class="score-block">
-        <div class="score-value" id="scoreB">0</div>
-        <div class="team-status" id="statusB">SYNCING...</div>
+        <div class="score-value" id="scoreB"><span class="mystery-tile"><span class="mystery-q">?</span></span><span class="mystery-tile"><span class="mystery-q">?</span></span></div>
+        <div class="team-status" id="statusB" style="display:none;">SYNCING...</div>
       </div>
       <div class="cheer-zone">
         <span class="combo-tag" id="comboB">2X COMBO!</span>
@@ -897,12 +992,14 @@
     </section>
   </main>
 
+  <div class="secret-toast" id="secretToast">Official View Unlocked</div>
+
   <footer>
     <div class="bars-grid">
       <div class="bar-group">
         <div class="bar-header">
           <span>Official Points</span>
-          <span id="pointsPctLabel">50% — 50%</span>
+          <span id="pointsPctLabel">??? — ???</span>
         </div>
         <div class="momentum-track">
           <div class="bar-gold" id="barGold"></div>
@@ -927,8 +1024,107 @@
   </footer>
 
   <script>
+    // Change DEFAULT_MYSTERY_MODE to false tomorrow to permanently reveal scores for everyone
+    var DEFAULT_MYSTERY_MODE = true;
+    var mysteryMode = DEFAULT_MYSTERY_MODE;
+
     var boot = window.BOOT_DATA || {};
     var API_URL = boot.apiUrl || 'https://script.google.com/macros/s/AKfycbzffZFzQaA89s5pbrtFKxHdnZWgHpS_ovj2HUp8yW3hbFrJErQy3-nLk3f-RVK3kLUE/exec';
+
+    /* ================= SECRET OFFICIAL REVEAL (5 TAPS / KEY 'M' / ?reveal=1) ================= */
+    var secretTapCount = 0;
+    var secretTapTimer = null;
+    var toastTimer = null;
+    var lastData = null;
+
+    function showToast(msg) {
+      var el = document.getElementById('secretToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        el.classList.remove('show');
+      }, 1600);
+    }
+
+    function runSlotReveal(el, finalNum, duration) {
+      duration = duration || 750;
+      var str = String(Math.round(Number(finalNum) || 0));
+      var len = str.length;
+      var startTime = performance.now();
+
+      function tick(now) {
+        var progress = Math.min((now - startTime) / duration, 1);
+        if (progress < 1) {
+          var fake = '';
+          for (var i = 0; i < len; i++) {
+            fake += Math.floor(Math.random() * 10);
+          }
+          el.innerHTML = '<span class="score-clear">' + fake + '</span>';
+          requestAnimationFrame(tick);
+        } else {
+          el.innerHTML = '<span class="score-clear">' + str + '</span>';
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function toggleMysteryMode(silent) {
+      mysteryMode = !mysteryMode;
+      try {
+        sessionStorage.setItem('jazba26_official_reveal', mysteryMode ? '0' : '1');
+      } catch (e) {}
+
+      if (navigator.vibrate) {
+        try { navigator.vibrate([25, 40, 25]); } catch (e) {}
+      }
+
+      if (!silent) {
+        showToast(mysteryMode ? 'Mystery Mode Active' : 'Official View Unlocked');
+      }
+
+      if (!mysteryMode && lastData) {
+        runSlotReveal(document.getElementById('scoreA'), lastData.scoreA, 750);
+        runSlotReveal(document.getElementById('scoreB'), lastData.scoreB, 900);
+        flashCard('cardA');
+        flashCard('cardB');
+        renderStatusAndBars(lastData);
+      } else if (lastData) {
+        renderScores(lastData);
+      }
+    }
+
+    function handleSecretTap() {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        toggleMysteryMode(false);
+        return;
+      }
+
+      secretTapTimer = setTimeout(function() {
+        secretTapCount = 0;
+      }, 1800);
+    }
+
+    (function initSecretMode() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('reveal') === '1' || params.get('official') === '1') {
+          mysteryMode = false;
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        if (sessionStorage.getItem('jazba26_official_reveal') === '1') {
+          mysteryMode = false;
+        }
+      } catch (e) {}
+    })();
 
     /* ================= THEME ENGINE (AUTO / LIGHT / DARK / INVERTED B&W TV) ================= */
     var THEME_ORDER = ['auto', 'light', 'dark', 'bw'];
@@ -1030,21 +1226,36 @@
       return Number(n || 0).toLocaleString();
     }
 
+    function formatScoreHTML(val) {
+      var str = String(Math.round(Number(val) || 0));
+      if (!mysteryMode) {
+        return '<span class="score-clear">' + str + '</span>';
+      }
+      var hiddenLen = Math.min(2, str.length);
+      var visiblePart = str.slice(2);
+      var tiles = '';
+      for (var i = 0; i < hiddenLen; i++) {
+        tiles += '<span class="mystery-tile"><span class="mystery-q">?</span></span>';
+      }
+      return tiles + (visiblePart ? '<span class="score-clear">' + visiblePart + '</span>' : '');
+    }
+
     function animateNumber(el, start, end, duration) {
       duration = duration || 650;
       if (start === end) {
-        el.textContent = end;
+        el.innerHTML = formatScoreHTML(end);
         return;
       }
       var startTime = performance.now();
       function update(now) {
         var progress = Math.min((now - startTime) / duration, 1);
         var eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(start + (end - start) * eased);
+        var val = Math.round(start + (end - start) * eased);
+        el.innerHTML = formatScoreHTML(val);
         if (progress < 1) {
           requestAnimationFrame(update);
         } else {
-          el.textContent = end;
+          el.innerHTML = formatScoreHTML(end);
         }
       }
       requestAnimationFrame(update);
@@ -1091,12 +1302,54 @@
       document.getElementById('cheersPctLabel').textContent = cheerPctA + '% — ' + cheerPctB + '%';
     }
 
+    function renderStatusAndBars(data) {
+      var statusA = document.getElementById('statusA');
+      var statusB = document.getElementById('statusB');
+
+      if (mysteryMode) {
+        statusA.style.display = 'none';
+        statusB.style.display = 'none';
+        document.getElementById('barGold').style.width = '50%';
+        document.getElementById('barRed').style.width = '50%';
+        document.getElementById('pointsPctLabel').textContent = '??? — ???';
+      } else {
+        statusA.style.display = '';
+        statusB.style.display = '';
+        var diff = Math.abs(data.scoreA - data.scoreB);
+
+        statusA.classList.remove('leading');
+        statusB.classList.remove('leading');
+
+        if (data.scoreA > data.scoreB) {
+          statusA.textContent = 'LEADING BY ' + diff + ' PTS';
+          statusA.classList.add('leading');
+          statusB.textContent = 'TRAILING BY ' + diff + ' PTS';
+        } else if (data.scoreB > data.scoreA) {
+          statusB.textContent = 'LEADING BY ' + diff + ' PTS';
+          statusB.classList.add('leading');
+          statusA.textContent = 'TRAILING BY ' + diff + ' PTS';
+        } else {
+          statusA.textContent = 'SCORES TIED';
+          statusB.textContent = 'SCORES TIED';
+        }
+
+        var total = data.scoreA + data.scoreB;
+        var pctA = total === 0 ? 50 : Math.round((data.scoreA / total) * 100);
+        var pctB = 100 - pctA;
+        document.getElementById('barGold').style.width = pctA + '%';
+        document.getElementById('barRed').style.width = pctB + '%';
+        document.getElementById('pointsPctLabel').textContent = pctA + '% — ' + pctB + '%';
+      }
+    }
+
     function renderScores(data) {
       if (!data || data.error) {
         document.getElementById('syncText').textContent =
           'Error: ' + (data ? data.error : 'No data');
         return;
       }
+
+      lastData = data;
 
       document.getElementById('nameA').textContent = data.teamA;
       document.getElementById('nameB').textContent = data.teamB;
@@ -1105,16 +1358,21 @@
       var elB = document.getElementById('scoreB');
 
       if (currentA === null) {
-        elA.textContent = data.scoreA;
-        elB.textContent = data.scoreB;
+        elA.innerHTML = formatScoreHTML(data.scoreA);
+        elB.innerHTML = formatScoreHTML(data.scoreB);
       } else {
         if (data.scoreA !== currentA) {
           animateNumber(elA, currentA, data.scoreA);
           flashCard('cardA');
+        } else {
+          elA.innerHTML = formatScoreHTML(data.scoreA);
         }
+
         if (data.scoreB !== currentB) {
           animateNumber(elB, currentB, data.scoreB);
           flashCard('cardB');
+        } else {
+          elB.innerHTML = formatScoreHTML(data.scoreB);
         }
       }
 
@@ -1128,33 +1386,7 @@
         serverCheersB = Math.max(serverCheersB, data.cheersB);
       }
       updateCheerUI();
-
-      var statusA = document.getElementById('statusA');
-      var statusB = document.getElementById('statusB');
-      var diff = Math.abs(data.scoreA - data.scoreB);
-
-      statusA.classList.remove('leading');
-      statusB.classList.remove('leading');
-
-      if (data.scoreA > data.scoreB) {
-        statusA.textContent = 'LEADING BY ' + diff + ' PTS';
-        statusA.classList.add('leading');
-        statusB.textContent = 'TRAILING BY ' + diff + ' PTS';
-      } else if (data.scoreB > data.scoreA) {
-        statusB.textContent = 'LEADING BY ' + diff + ' PTS';
-        statusB.classList.add('leading');
-        statusA.textContent = 'TRAILING BY ' + diff + ' PTS';
-      } else {
-        statusA.textContent = 'SCORES TIED';
-        statusB.textContent = 'SCORES TIED';
-      }
-
-      var total = data.scoreA + data.scoreB;
-      var pctA = total === 0 ? 50 : Math.round((data.scoreA / total) * 100);
-      var pctB = 100 - pctA;
-      document.getElementById('barGold').style.width = pctA + '%';
-      document.getElementById('barRed').style.width = pctB + '%';
-      document.getElementById('pointsPctLabel').textContent = pctA + '% — ' + pctB + '%';
+      renderStatusAndBars(data);
 
       var nowStr = new Date().toLocaleTimeString([], {
         hour: '2-digit',
@@ -1289,6 +1521,7 @@
       var key = e.key.toLowerCase();
       if (key === 'f') toggleFullscreen();
       if (key === 't') cycleTheme();
+      if (key === 'm') toggleMysteryMode(false);
     });
 
     if (boot.initial) {
