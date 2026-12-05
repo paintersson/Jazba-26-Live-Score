@@ -3,260 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" id="metaThemeColor" content="#0b0d12" />
+  <meta name="theme-color" id="metaThemeColor" content="#090b10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Jazba '26 — Live Scoreboard</title>
+  <title>Golden Stallion — Jazba '26 Champions!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
   <style>
-    /* ================= THEME 1: DARK (DEFAULT) ================= */
+    /* ================= THEME 1: ROYAL ARENA DARK (DEFAULT) ================= */
     :root,
     [data-theme="dark"] {
-      --bg-canvas: radial-gradient(circle at 50% 0%, #1b2232 0%, #0b0d12 75%);
-      --bg-solid: #0b0d12;
+      --bg-canvas: radial-gradient(circle at 50% 25%, #2b2108 0%, #11131a 52%, #07080c 100%);
+      --bg-solid: #090b10;
       --text-main: #ffffff;
-      --text-muted: #8b95a5;
-      --title-gradient: linear-gradient(180deg, #ffffff 20%, #a5b4fc 100%);
+      --text-muted: #cbd5e1;
 
-      --pill-bg: rgba(255, 255, 255, 0.07);
-      --pill-border: rgba(255, 255, 255, 0.15);
-      --pill-text: #e2e8f0;
-      --pill-hover: rgba(255, 255, 255, 0.16);
-      --live-dot: #22c55e;
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --pill-border: rgba(245, 184, 0, 0.35);
+      --pill-text: #fef3c7;
+      --pill-hover: rgba(245, 184, 0, 0.2);
 
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 100%);
-      --card-border-width: 2px;
+      --card-bg: linear-gradient(165deg, rgba(30, 26, 18, 0.88) 0%, rgba(13, 15, 22, 0.94) 100%);
+      --card-border: rgba(251, 191, 36, 0.65);
+      --card-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 90px rgba(245, 184, 0, 0.22), inset 0 0 60px rgba(245, 184, 0, 0.08);
 
-      /* Gold Team */
-      --gold-border: rgba(245, 184, 0, 0.45);
-      --gold-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(245, 184, 0, 0.06);
-      --gold-flash: 0 0 75px rgba(245, 184, 0, 0.42), inset 0 0 75px rgba(245, 184, 0, 0.42);
-      --gold-bar-top: linear-gradient(90deg, #b45309, #f5b800, #ffe066, #f5b800, #b45309);
-      --gold-name: #ffe066;
-      --gold-name-shadow: 0 4px 24px rgba(245, 184, 0, 0.35);
-      --gold-score-grad: linear-gradient(180deg, #fffbeb 15%, #f5b800 95%);
-      --gold-score-shadow: drop-shadow(0 10px 25px rgba(245, 184, 0, 0.25));
-      --gold-tile-bg: linear-gradient(180deg, rgba(245, 184, 0, 0.22) 0%, rgba(180, 83, 9, 0.28) 100%);
-      --gold-tile-border: rgba(245, 184, 0, 0.65);
-      --gold-tile-text: #ffe066;
-      --gold-lead-bg: rgba(245, 184, 0, 0.18);
-      --gold-lead-text: #ffe066;
-      --gold-lead-border: rgba(245, 184, 0, 0.45);
-      --gold-btn-bg: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
-      --gold-btn-text: #1c1300;
-      --gold-btn-shadow: 0 6px 20px rgba(245, 184, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      --gold-count-bg: rgba(0, 0, 0, 0.28);
-      --gold-count-text: #ffffff;
-      --gold-track-fill: linear-gradient(90deg, #d97706, #ffe066);
-      --gold-particle: #ffe066;
+      --badge-bg: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(251, 191, 36, 0.32), rgba(245, 158, 11, 0.22));
+      --badge-border: rgba(251, 191, 36, 0.65);
+      --badge-text: #fde68a;
 
-      /* Red Team */
-      --red-border: rgba(229, 57, 53, 0.45);
-      --red-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(229, 57, 53, 0.06);
-      --red-flash: 0 0 75px rgba(229, 57, 53, 0.42), inset 0 0 75px rgba(229, 57, 53, 0.42);
-      --red-bar-top: linear-gradient(90deg, #7f1d1d, #e53935, #ff6b6b, #e53935, #7f1d1d);
-      --red-name: #ff6b6b;
-      --red-name-shadow: 0 4px 24px rgba(229, 57, 53, 0.35);
-      --red-score-grad: linear-gradient(180deg, #fff1f2 15%, #e53935 95%);
-      --red-score-shadow: drop-shadow(0 10px 25px rgba(229, 57, 53, 0.25));
-      --red-tile-bg: linear-gradient(180deg, rgba(229, 57, 53, 0.22) 0%, rgba(127, 29, 29, 0.28) 100%);
-      --red-tile-border: rgba(229, 57, 53, 0.65);
-      --red-tile-text: #ff6b6b;
-      --red-lead-bg: rgba(229, 57, 53, 0.18);
-      --red-lead-text: #ff6b6b;
-      --red-lead-border: rgba(229, 57, 53, 0.45);
-      --red-btn-bg: linear-gradient(135deg, #dc2626 0%, #f87171 50%, #b91c1c 100%);
-      --red-btn-text: #ffffff;
-      --red-btn-shadow: 0 6px 20px rgba(229, 57, 53, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      --red-count-bg: rgba(0, 0, 0, 0.28);
-      --red-count-text: #ffffff;
-      --red-track-fill: linear-gradient(90deg, #ff6b6b, #b91c1c);
-      --red-particle: #ff6b6b;
+      --hero-grad: linear-gradient(180deg, #ffffff 10%, #fde68a 48%, #f59e0b 95%);
+      --hero-shadow: drop-shadow(0 8px 28px rgba(245, 184, 0, 0.38));
 
-      --status-neutral-bg: rgba(255, 255, 255, 0.06);
-      --status-neutral-text: #cbd5e1;
-      --status-neutral-border: transparent;
+      --stat-bg: rgba(255, 255, 255, 0.05);
+      --stat-border: rgba(245, 184, 0, 0.28);
+      --stat-label: #fcd34d;
+      --stat-value: #ffffff;
+      --stat-sub: #fde68a;
 
-      --vs-bg: #161b26;
-      --vs-mobile-bg: #0f131c;
-      --vs-border: rgba(255, 255, 255, 0.16);
-      --vs-text: #94a3b8;
-
-      --track-bg: #1e2430;
-      --track-border: rgba(255, 255, 255, 0.1);
-      --combo-bg: #22c55e;
-      --combo-text: #052e16;
-      --toast-bg: rgba(15, 23, 42, 0.94);
-      --toast-text: #f8fafc;
-      --toast-border: rgba(255, 255, 255, 0.22);
+      --btn-bg: linear-gradient(135deg, #f59e0b 0%, #fde047 50%, #d97706 100%);
+      --btn-text: #1c1100;
+      --btn-shadow: 0 10px 28px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      --ray-color: rgba(251, 191, 36, 0.12);
     }
 
-    /* ================= THEME 2: LIGHT (DAYLIGHT / PHONE) ================= */
+    /* ================= THEME 2: DAYLIGHT GOLD (OUTDOOR / LIGHT) ================= */
     [data-theme="light"] {
-      --bg-canvas: radial-gradient(circle at 50% 0%, #ffffff 0%, #eef2f7 80%);
-      --bg-solid: #eef2f7;
+      --bg-canvas: radial-gradient(circle at 50% 20%, #fffbeb 0%, #fef3c7 45%, #f8fafc 100%);
+      --bg-solid: #fffbeb;
       --text-main: #0f172a;
       --text-muted: #475569;
-      --title-gradient: linear-gradient(180deg, #0f172a 20%, #334155 100%);
 
-      --pill-bg: #ffffff;
-      --pill-border: #cbd5e1;
-      --pill-text: #1e293b;
-      --pill-hover: #f1f5f9;
-      --live-dot: #16a34a;
+      --pill-bg: rgba(255, 255, 255, 0.9);
+      --pill-border: #d97706;
+      --pill-text: #78350f;
+      --pill-hover: #fef3c7;
 
-      --card-bg: #ffffff;
-      --card-border-width: 2px;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: #f59e0b;
+      --card-shadow: 0 24px 65px rgba(180, 83, 9, 0.18), 0 0 0 1px rgba(245, 158, 11, 0.25);
 
-      --gold-border: rgba(217, 119, 6, 0.45);
-      --gold-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), inset 0 0 40px rgba(245, 158, 11, 0.05);
-      --gold-flash: 0 0 0 4px rgba(245, 158, 11, 0.45), 0 16px 40px rgba(217, 119, 6, 0.25);
-      --gold-bar-top: linear-gradient(90deg, #b45309, #f59e0b, #fbbf24, #f59e0b, #b45309);
-      --gold-name: #b45309;
-      --gold-name-shadow: none;
-      --gold-score-grad: linear-gradient(180deg, #92400e 10%, #d97706 95%);
-      --gold-score-shadow: drop-shadow(0 6px 14px rgba(217, 119, 6, 0.18));
-      --gold-tile-bg: #fef3c7;
-      --gold-tile-border: #f59e0b;
-      --gold-tile-text: #92400e;
-      --gold-lead-bg: #fef3c7;
-      --gold-lead-text: #92400e;
-      --gold-lead-border: #f59e0b;
-      --gold-btn-bg: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #d97706 100%);
-      --gold-btn-text: #1c1300;
-      --gold-btn-shadow: 0 6px 18px rgba(217, 119, 6, 0.3);
-      --gold-count-bg: rgba(15, 23, 42, 0.16);
-      --gold-count-text: #0f172a;
-      --gold-track-fill: linear-gradient(90deg, #d97706, #f59e0b);
-      --gold-particle: #b45309;
+      --badge-bg: #fef3c7;
+      --badge-border: #f59e0b;
+      --badge-text: #92400e;
 
-      --red-border: rgba(220, 38, 38, 0.4);
-      --red-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), inset 0 0 40px rgba(239, 68, 68, 0.04);
-      --red-flash: 0 0 0 4px rgba(220, 38, 38, 0.4), 0 16px 40px rgba(220, 38, 38, 0.22);
-      --red-bar-top: linear-gradient(90deg, #991b1b, #dc2626, #f87171, #dc2626, #991b1b);
-      --red-name: #b91c1c;
-      --red-name-shadow: none;
-      --red-score-grad: linear-gradient(180deg, #7f1d1d 10%, #dc2626 95%);
-      --red-score-shadow: drop-shadow(0 6px 14px rgba(220, 38, 38, 0.18));
-      --red-tile-bg: #fee2e2;
-      --red-tile-border: #ef4444;
-      --red-tile-text: #991b1b;
-      --red-lead-bg: #fee2e2;
-      --red-lead-text: #991b1b;
-      --red-lead-border: #ef4444;
-      --red-btn-bg: linear-gradient(135deg, #dc2626 0%, #ef4444 55%, #b91c1c 100%);
-      --red-btn-text: #ffffff;
-      --red-btn-shadow: 0 6px 18px rgba(220, 38, 38, 0.3);
-      --red-count-bg: rgba(0, 0, 0, 0.24);
-      --red-count-text: #ffffff;
-      --red-track-fill: linear-gradient(90deg, #ef4444, #b91c1c);
-      --red-particle: #b91c1c;
+      --hero-grad: linear-gradient(180deg, #78350f 5%, #b45309 50%, #d97706 95%);
+      --hero-shadow: drop-shadow(0 4px 12px rgba(217, 119, 6, 0.2));
 
-      --status-neutral-bg: #f1f5f9;
-      --status-neutral-text: #334155;
-      --status-neutral-border: #cbd5e1;
+      --stat-bg: #fffbeb;
+      --stat-border: #fcd34d;
+      --stat-label: #92400e;
+      --stat-value: #0f172a;
+      --stat-sub: #b45309;
 
-      --vs-bg: #ffffff;
-      --vs-mobile-bg: #ffffff;
-      --vs-border: #cbd5e1;
-      --vs-text: #334155;
-
-      --track-bg: #cbd5e1;
-      --track-border: #94a3b8;
-      --combo-bg: #16a34a;
-      --combo-text: #ffffff;
-      --toast-bg: #0f172a;
-      --toast-text: #ffffff;
-      --toast-border: #334155;
-    }
-
-    /* ================= THEME 3: INVERTED HIGH-CONTRAST B&W (OUTDOOR TV) ================= */
-    [data-theme="bw"] {
-      --bg-canvas: #ffffff;
-      --bg-solid: #ffffff;
-      --text-main: #000000;
-      --text-muted: #000000;
-      --title-gradient: linear-gradient(180deg, #000000 0%, #000000 100%);
-
-      --pill-bg: #ffffff;
-      --pill-border: #000000;
-      --pill-text: #000000;
-      --pill-hover: #000000;
-      --live-dot: #000000;
-
-      --card-bg: #ffffff;
-      --card-border-width: 3px;
-
-      /* Pure Monochrome Gold Card (White Surface, Black Ink) */
-      --gold-border: #000000;
-      --gold-shadow: none;
-      --gold-flash: 0 0 0 5px #000000;
-      --gold-bar-top: #000000;
-      --gold-name: #000000;
-      --gold-name-shadow: none;
-      --gold-score-grad: linear-gradient(180deg, #000000 0%, #000000 100%);
-      --gold-score-shadow: none;
-      --gold-tile-bg: #000000;
-      --gold-tile-border: #000000;
-      --gold-tile-text: #ffffff;
-      --gold-lead-bg: #000000;
-      --gold-lead-text: #ffffff;
-      --gold-lead-border: #000000;
-      --gold-btn-bg: #000000;
-      --gold-btn-text: #ffffff;
-      --gold-btn-shadow: none;
-      --gold-count-bg: #ffffff;
-      --gold-count-text: #000000;
-      --gold-track-fill: #000000;
-      --gold-particle: #000000;
-
-      /* Pure Monochrome Red Card (White Surface, Black Ink) */
-      --red-border: #000000;
-      --red-shadow: none;
-      --red-flash: 0 0 0 5px #000000;
-      --red-bar-top: #000000;
-      --red-name: #000000;
-      --red-name-shadow: none;
-      --red-score-grad: linear-gradient(180deg, #000000 0%, #000000 100%);
-      --red-score-shadow: none;
-      --red-tile-bg: #000000;
-      --red-tile-border: #000000;
-      --red-tile-text: #ffffff;
-      --red-lead-bg: #000000;
-      --red-lead-text: #ffffff;
-      --red-lead-border: #000000;
-      --red-btn-bg: #000000;
-      --red-btn-text: #ffffff;
-      --red-btn-shadow: none;
-      --red-count-bg: #ffffff;
-      --red-count-text: #000000;
-      --red-track-fill: repeating-linear-gradient(
-        -45deg,
-        #000000,
-        #000000 5px,
-        #ffffff 5px,
-        #ffffff 10px
-      );
-      --red-particle: #000000;
-
-      --status-neutral-bg: #ffffff;
-      --status-neutral-text: #000000;
-      --status-neutral-border: #000000;
-
-      --vs-bg: #000000;
-      --vs-mobile-bg: #000000;
-      --vs-border: #000000;
-      --vs-text: #ffffff;
-
-      --track-bg: #ffffff;
-      --track-border: #000000;
-      --combo-bg: #000000;
-      --combo-text: #ffffff;
-      --toast-bg: #000000;
-      --toast-text: #ffffff;
-      --toast-border: #000000;
+      --btn-bg: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #d97706 100%);
+      --btn-text: #1c1100;
+      --btn-shadow: 0 8px 22px rgba(217, 119, 6, 0.32);
+      --ray-color: rgba(245, 158, 11, 0.16);
     }
 
     * {
@@ -278,1203 +101,670 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.8vh 3vw 2vh;
+      padding: 2vh 3vw 2.2vh;
       user-select: none;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      position: relative;
     }
 
+    /* Fullscreen Looping Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Top Bar */
     header {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: space-between;
+      gap: 0.6rem;
+      z-index: 10;
       flex-shrink: 0;
     }
 
-    .header-left {
-      display: flex;
-      justify-content: flex-start;
-    }
-
-    .header-right {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .live-badge {
+    .event-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
       background: var(--pill-bg);
       border: 1.5px solid var(--pill-border);
-      padding: 0.38rem 0.85rem;
-      border-radius: 999px;
-      font-size: clamp(0.7rem, 1.8vw, 0.85rem);
-      font-weight: 800;
-      letter-spacing: 0.12em;
       color: var(--pill-text);
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--live-dot);
-      box-shadow: 0 0 10px var(--live-dot);
-      animation: pulseDot 1.6s infinite ease-in-out;
-    }
-
-    [data-theme="bw"] .live-dot {
-      box-shadow: none;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.55; }
-    }
-
-    .event-title {
-      text-align: center;
-    }
-
-    .event-title h1 {
-      font-size: clamp(1.3rem, 3vw, 2.6rem);
-      font-weight: 900;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+      font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      line-height: 1.05;
-      background: var(--title-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      backdrop-filter: blur(8px);
     }
 
-    .event-title p {
-      font-size: clamp(0.58rem, 1.3vw, 0.78rem);
-      letter-spacing: 0.2em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-top: 2px;
-      font-weight: 700;
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .hdr-btn {
       background: var(--pill-bg);
       border: 1.5px solid var(--pill-border);
       color: var(--pill-text);
-      padding: 0.42rem 0.8rem;
+      padding: 0.4rem 0.8rem;
       border-radius: 8px;
       font-family: inherit;
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
-      white-space: nowrap;
-      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, transform 0.1s ease;
     }
 
     .hdr-btn:hover {
       background: var(--pill-hover);
     }
 
-    [data-theme="bw"] .hdr-btn:hover {
-      color: #ffffff;
-    }
-
-    .arena {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 2.2vw;
-      flex: 1;
-      min-height: 0;
-      margin: 1.2vh 0;
-    }
-
-    .team-card {
-      position: relative;
-      height: 100%;
-      max-height: 67vh;
-      background: var(--card-bg);
-      border-radius: 26px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 2.4vh 2vw 2.2vh;
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    .team-card.gold {
-      border: var(--card-border-width) solid var(--gold-border);
-      box-shadow: var(--gold-shadow);
-    }
-
-    .team-card.red {
-      border: var(--card-border-width) solid var(--red-border);
-      box-shadow: var(--red-shadow);
-    }
-
-    .team-card.gold.flash {
-      box-shadow: var(--gold-flash);
-      transform: scale(1.012);
-    }
-
-    .team-card.red.flash {
-      box-shadow: var(--red-flash);
-      transform: scale(1.012);
-    }
-
-    .top-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 8px;
-    }
-
-    .gold .top-bar {
-      background: var(--gold-bar-top);
-    }
-
-    .red .top-bar {
-      background: var(--red-bar-top);
-    }
-
-    .team-name {
-      font-size: clamp(1.15rem, 2.5vw, 2.5rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      text-align: center;
-    }
-
-    .gold .team-name {
-      color: var(--gold-name);
-      text-shadow: var(--gold-name-shadow);
-    }
-
-    .red .team-name {
-      color: var(--red-name);
-      text-shadow: var(--red-name-shadow);
-    }
-
-    .score-block {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.8vh;
-    }
-
-    .score-value {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(5.8rem, 18vw, 16.5rem);
-      font-weight: 700;
-      line-height: 0.92;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.045em;
-    }
-
-    .score-clear {
-      display: inline-block;
-    }
-
-    .gold .score-clear {
-      background: var(--gold-score-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: var(--gold-score-shadow);
-    }
-
-    .red .score-clear {
-      background: var(--red-score-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: var(--red-score-shadow);
-    }
-
-    /* Full-scale Mystery Vault Tiles (exact Oswald digit width & cap-height) */
-    .mystery-tile {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1em;
-      width: 0.46em;
-      height: 0.76em;
-      border-radius: 0.08em;
-      flex-shrink: 0;
-    }
-
-    .mystery-q {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 0.46em;
-      line-height: 1;
-    }
-
-    .gold .mystery-tile {
-      background: var(--gold-tile-bg);
-      border: 3px solid var(--gold-tile-border);
-      color: var(--gold-tile-text);
-    }
-
-    .red .mystery-tile {
-      background: var(--red-tile-bg);
-      border: 3px solid var(--red-tile-border);
-      color: var(--red-tile-text);
-    }
-
-    .team-status {
-      font-size: clamp(0.68rem, 1.1vw, 0.95rem);
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.35rem 1rem;
-      border-radius: 999px;
-      background: var(--status-neutral-bg);
-      color: var(--status-neutral-text);
-      border: 1.5px solid var(--status-neutral-border);
-      text-align: center;
-    }
-
-    .gold .team-status.leading {
-      background: var(--gold-lead-bg);
-      color: var(--gold-lead-text);
-      border: 1.5px solid var(--gold-lead-border);
-    }
-
-    .red .team-status.leading {
-      background: var(--red-lead-bg);
-      color: var(--red-lead-text);
-      border: 1.5px solid var(--red-lead-border);
-    }
-
-    .cheer-zone {
-      width: 100%;
-      max-width: 340px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      position: relative;
-      z-index: 4;
-    }
-
-    .cheer-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.65rem 1rem;
-      border-radius: 14px;
-      border: 2px solid transparent;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: clamp(0.8rem, 1.3vw, 1.05rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.08s ease, box-shadow 0.2s ease;
-    }
-
-    .cheer-btn:active {
+    .hdr-btn:active {
       transform: scale(0.95);
     }
 
-    .gold .cheer-btn {
-      background: var(--gold-btn-bg);
-      color: var(--gold-btn-text);
-      box-shadow: var(--gold-btn-shadow);
-    }
-
-    .red .cheer-btn {
-      background: var(--red-btn-bg);
-      color: var(--red-btn-text);
-      box-shadow: var(--red-btn-shadow);
-    }
-
-    [data-theme="bw"] .cheer-btn {
-      border-color: #000000;
-    }
-
-    .cheer-label {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .cheer-count-pill {
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(0.85rem, 1.4vw, 1.15rem);
-      letter-spacing: 0.04em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .gold .cheer-count-pill {
-      background: var(--gold-count-bg);
-      color: var(--gold-count-text);
-    }
-
-    .red .cheer-count-pill {
-      background: var(--red-count-bg);
-      color: var(--red-count-text);
-    }
-
-    .combo-tag {
-      position: absolute;
-      top: -24px;
-      right: 10px;
-      background: var(--combo-bg);
-      color: var(--combo-text);
-      border: 1.5px solid var(--combo-text);
-      font-weight: 900;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.06em;
-      opacity: 0;
-      transform: translateY(6px) scale(0.9);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      pointer-events: none;
-    }
-
-    .combo-tag.active {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .float-particle {
-      position: absolute;
-      font-weight: 900;
-      font-size: 1.25rem;
-      pointer-events: none;
-      z-index: 10;
-      animation: floatUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0) scale(0.75); }
-      60% { opacity: 1; }
-      100% { opacity: 0; transform: translateY(-95px) scale(1.25); }
-    }
-
-    .vs-badge {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: var(--vs-bg);
-      border: 2.5px solid var(--vs-border);
+    /* Center Stage */
+    main {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      color: var(--vs-text);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-      z-index: 5;
+      min-height: 0;
+      z-index: 10;
+      padding: 1vh 0;
     }
 
-    [data-theme="bw"] .vs-badge {
-      box-shadow: none;
+    .success-card {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      max-height: 100%;
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-radius: 30px;
+      box-shadow: var(--card-shadow);
+      padding: clamp(1.2rem, 3.2vh, 2.4rem) clamp(1.1rem, 3.5vw, 2.8rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(0.65rem, 1.8vh, 1.35rem);
+      text-align: center;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      animation: cardEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .secret-toast {
-      position: fixed;
-      bottom: 7vh;
+    @keyframes cardEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Rotating Sunburst Rays Behind Trophy */
+    .sunburst {
+      position: absolute;
+      top: -12%;
       left: 50%;
-      transform: translateX(-50%) translateY(14px);
-      background: var(--toast-bg);
-      color: var(--toast-text);
-      border: 1.5px solid var(--toast-border);
-      padding: 0.45rem 1.1rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0;
+      width: 520px;
+      height: 520px;
+      margin-left: -260px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        var(--ray-color) 0deg 12deg,
+        transparent 12deg 24deg
+      );
+      border-radius: 50%;
+      mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 0%, transparent 68%);
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 0%, transparent 68%);
+      animation: spinRays 28s linear infinite;
       pointer-events: none;
-      z-index: 50;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 0;
     }
 
-    .secret-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    @keyframes spinRays {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Subtle Diagonal Foil Shimmer */
+    .success-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.14) 50%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      animation: foilSweep 4.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes foilSweep {
+      0%, 55% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.55rem, 1.6vh, 1.2rem);
+    }
+
+    /* Trophy Emblem */
+    .trophy-wrap {
+      width: clamp(64px, 11vh, 108px);
+      height: clamp(64px, 11vh, 108px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 10px 22px rgba(245, 158, 11, 0.45));
+      animation: trophyFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes trophyFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.03); }
+    }
+
+    .champion-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--badge-bg);
+      border: 1.5px solid var(--badge-border);
+      color: var(--badge-text);
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      font-size: clamp(0.68rem, 1.4vw, 0.88rem);
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .winner-name {
+      font-size: clamp(2rem, 5.8vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--hero-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: var(--hero-shadow);
+    }
+
+    .winner-sub {
+      font-size: clamp(0.75rem, 1.6vw, 1.05rem);
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Final Stats Strip */
+    .stats-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(0.5rem, 1.5vw, 1rem);
+      margin-top: 0.3vh;
+    }
+
+    .stat-box {
+      background: var(--stat-bg);
+      border: 1.5px solid var(--stat-border);
+      border-radius: 18px;
+      padding: clamp(0.6rem, 1.4vh, 1rem) 0.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: clamp(0.56rem, 1.1vw, 0.72rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--stat-label);
+    }
+
+    .stat-value {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.5rem, 3.6vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--stat-value);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: clamp(0.56rem, 1vw, 0.7rem);
+      font-weight: 700;
+      color: var(--stat-sub);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Interactive Celebrate Button */
+    .celebrate-btn {
+      margin-top: 0.4vh;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 14px;
+      padding: clamp(0.7rem, 1.5vh, 0.95rem) clamp(1.4rem, 3vw, 2.2rem);
+      font-family: inherit;
+      font-size: clamp(0.8rem, 1.5vw, 1rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--btn-shadow);
+      touch-action: manipulation;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .celebrate-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .celebrate-btn:active {
+      transform: scale(0.95);
     }
 
     footer {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
+      text-align: center;
+      font-size: clamp(0.62rem, 1.2vw, 0.75rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      z-index: 10;
       flex-shrink: 0;
     }
 
-    .bars-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5vw;
-    }
-
-    .bar-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .bar-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: clamp(0.62rem, 1.1vw, 0.74rem);
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .momentum-track {
-      width: 100%;
-      height: 12px;
-      background: var(--track-bg);
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      padding: 2px;
-      border: 1.5px solid var(--track-border);
-    }
-
-    .bar-gold {
-      height: 100%;
-      width: 50%;
-      background: var(--gold-track-fill);
-      border-radius: 999px 0 0 999px;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .bar-red {
-      height: 100%;
-      width: 50%;
-      background: var(--red-track-fill);
-      border-radius: 0 999px 999px 0;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .footer-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: clamp(0.65rem, 1.3vw, 0.76rem);
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.06em;
-    }
-
-    /* Portrait Phone Layout */
+    /* Mobile Portrait Adjustments */
     @media (max-aspect-ratio: 1/1) {
-      body {
-        padding: 1.4vh 4vw 1.6vh;
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
       }
 
-      .live-badge {
-        font-size: clamp(0.68rem, 2.5vw, 1.1rem);
-        padding: 0.5vh 2vw;
+      .stat-box {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.65rem 1rem;
+        border-radius: 14px;
       }
 
-      .event-title h1 {
-        font-size: clamp(1.2rem, 4.8vw, 2.5rem);
-      }
-
-      .event-title p {
-        font-size: clamp(0.55rem, 1.8vw, 0.95rem);
-      }
-
-      .header-right {
-        gap: 1.4vw;
-      }
-
-      .hdr-btn {
-        font-size: clamp(0.68rem, 2.3vw, 1.05rem);
-        padding: 0.5vh 2vw;
+      .stat-left {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
       }
 
       .fs-label {
         display: none;
-      }
-
-      .arena {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0;
-        margin: 1vh 0;
-      }
-
-      .team-card {
-        width: 100%;
-        flex: 1;
-        max-height: none;
-        border-radius: 4vw;
-        padding: 1.4vh 4vw 1.6vh;
-        justify-content: space-between;
-      }
-
-      .team-name {
-        font-size: clamp(1.15rem, 4.8vw, 2.4rem);
-      }
-
-      .score-block {
-        gap: 0.4vh;
-      }
-
-      .score-value {
-        font-size: clamp(4.5rem, 13.5vh, 14rem);
-      }
-
-      .team-status {
-        font-size: clamp(0.66rem, 2.4vw, 1.1rem);
-        padding: 0.4vh 2.8vw;
-      }
-
-      .cheer-zone {
-        max-width: 100%;
-      }
-
-      .cheer-btn {
-        padding: 1.1vh 3.5vw;
-        border-radius: 3vw;
-        font-size: clamp(0.82rem, 3.2vw, 1.35rem);
-      }
-
-      .cheer-count-pill {
-        font-size: clamp(0.9rem, 3.5vw, 1.5rem);
-        padding: 0.35vh 2.5vw;
-      }
-
-      .vs-badge {
-        width: clamp(38px, 9.5vw, 68px);
-        height: clamp(38px, 9.5vw, 68px);
-        font-size: clamp(0.78rem, 2.6vw, 1.3rem);
-        margin: -1.8vh auto;
-        background: var(--vs-mobile-bg);
-      }
-
-      .bars-grid {
-        grid-template-columns: 1fr;
-        gap: 0.6vh;
-      }
-
-      .bar-header {
-        font-size: clamp(0.62rem, 2.2vw, 1rem);
-      }
-
-      .momentum-track {
-        height: clamp(10px, 1.2vh, 16px);
-      }
-
-      .footer-meta {
-        font-size: clamp(0.65rem, 2.2vw, 1rem);
-      }
-
-      .desktop-hint {
-        display: none;
-      }
-    }
-
-    /* Mobile Landscape Layout */
-    @media (max-height: 520px) and (orientation: landscape) {
-      body {
-        padding: 1.2vh 2.5vw;
-      }
-      .event-title p, .desktop-hint {
-        display: none;
-      }
-      .event-title h1 {
-        font-size: 1.15rem;
-      }
-      .arena {
-        margin: 0.8vh 0;
-        gap: 1.5vw;
-      }
-      .team-card {
-        padding: 1.2vh 1.5vw;
-        border-radius: 16px;
-      }
-      .team-name {
-        font-size: 1rem;
-      }
-      .score-value {
-        font-size: clamp(3.2rem, 26vh, 5.5rem);
-      }
-      .team-status {
-        font-size: 0.62rem;
-        padding: 0.2rem 0.6rem;
-      }
-      .cheer-btn {
-        padding: 0.4rem 0.7rem;
-        font-size: 0.75rem;
-      }
-      .vs-badge {
-        width: 34px;
-        height: 34px;
-        font-size: 0.75rem;
       }
     }
   </style>
 </head>
 <body>
 
+  <canvas id="confettiCanvas"></canvas>
+
   <header>
-    <div class="header-left">
-      <div class="live-badge">
-        <span class="live-dot"></span>
-        <span>LIVE</span>
-      </div>
-    </div>
-    <div class="event-title">
-      <h1>Jazba '26</h1>
-      <p>House Championship</p>
-    </div>
-    <div class="header-right">
-      <button class="hdr-btn" id="themeBtn" onclick="cycleTheme()" title="Switch Theme">◐ Auto</button>
-      <button class="hdr-btn" id="fsBtn" onclick="toggleFullscreen()" title="Fullscreen">⛶ <span class="fs-label">Fullscreen</span></button>
+    <div class="event-pill">🏆 JAZBA '26 FINALE</div>
+    <div class="hdr-actions">
+      <button class="hdr-btn" id="themeBtn" onclick="toggleTheme()">☀ Light</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullscreen()">⛶ <span class="fs-label">Fullscreen</span></button>
     </div>
   </header>
 
-  <main class="arena">
-    <section class="team-card gold" id="cardA">
-      <div class="top-bar"></div>
-      <div class="team-name" id="nameA">Golden Stallion</div>
-      <div class="score-block">
-        <div class="score-value" id="scoreA"><span class="mystery-tile"><span class="mystery-q">?</span></span><span class="mystery-tile"><span class="mystery-q">?</span></span></div>
-        <div class="team-status" id="statusA" style="display:none;">SYNCING...</div>
-      </div>
-      <div class="cheer-zone">
-        <span class="combo-tag" id="comboA">2X COMBO!</span>
-        <button class="cheer-btn" onclick="tapCheer('A')">
-          <span class="cheer-label"><span class="cheer-icon">🔥</span> CHEER STALLION</span>
-          <span class="cheer-count-pill" id="cheersA">0</span>
-        </button>
-      </div>
-    </section>
+  <main>
+    <section class="success-card" onclick="launchBurst()">
+      <div class="sunburst"></div>
 
-    <div class="vs-badge">VS</div>
+      <div class="card-content">
+        <!-- Custom Golden Trophy SVG -->
+        <div class="trophy-wrap">
+          <svg viewBox="0 0 120 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldCup" x1="20" y1="15" x2="100" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFBEB"/>
+                <stop offset="35%" stop-color="#FDE047"/>
+                <stop offset="70%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#B45309"/>
+              </linearGradient>
+              <linearGradient id="goldBase" x1="35" y1="88" x2="85" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#78350F"/>
+                <stop offset="50%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#451A03"/>
+              </linearGradient>
+            </defs>
+            <!-- Handles -->
+            <path d="M34 30H20C14.5 30 10 34.5 10 40V46C10 56.5 18.5 65 29 65H36" stroke="url(#goldCup)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M86 30H100C105.5 30 110 34.5 110 40V46C110 56.5 101.5 65 91 65H84" stroke="url(#goldCup)" stroke-width="7" stroke-linecap="round"/>
+            <!-- Main Cup -->
+            <path d="M32 20H88V48C88 65.6731 75.464 80 60 80C44.536 80 32 65.6731 32 48V20Z" fill="url(#goldCup)"/>
+            <!-- Rim Highlight -->
+            <rect x="28" y="16" width="64" height="7" rx="3.5" fill="#FEF08A"/>
+            <!-- Stem -->
+            <path d="M53 79H67L70 94H50L53 79Z" fill="url(#goldCup)"/>
+            <!-- Pedestal -->
+            <rect x="38" y="93" width="44" height="8" rx="3" fill="url(#goldBase)"/>
+            <rect x="31" y="101" width="58" height="10" rx="4" fill="url(#goldBase)"/>
+            <!-- Center Star -->
+            <path d="M60 34L63.8 42.2L72.8 43.3L66.1 49.5L67.9 58.4L60 54L52.1 58.4L53.9 49.5L47.2 43.3L56.2 42.2L60 34Z" fill="#78350F" opacity="0.55"/>
+          </svg>
+        </div>
 
-    <section class="team-card red" id="cardB">
-      <div class="top-bar"></div>
-      <div class="team-name" id="nameB">Red Mustang</div>
-      <div class="score-block">
-        <div class="score-value" id="scoreB"><span class="mystery-tile"><span class="mystery-q">?</span></span><span class="mystery-tile"><span class="mystery-q">?</span></span></div>
-        <div class="team-status" id="statusB" style="display:none;">SYNCING...</div>
-      </div>
-      <div class="cheer-zone">
-        <span class="combo-tag" id="comboB">2X COMBO!</span>
-        <button class="cheer-btn" onclick="tapCheer('B')">
-          <span class="cheer-label"><span class="cheer-icon">🔥</span> CHEER MUSTANG</span>
-          <span class="cheer-count-pill" id="cheersB">0</span>
+        <div class="champion-badge">★ HOUSE CHAMPIONS ★</div>
+
+        <h1 class="winner-name" id="winnerTitle">GOLDEN STALLION</h1>
+        <p class="winner-sub">Jazba '26 House Championship Winners</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-left">
+              <span class="stat-label">Winning Score</span>
+              <span class="stat-sub" id="marginLabel">Champions</span>
+            </div>
+            <span class="stat-value" id="winScore">—</span>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-left">
+              <span class="stat-label">Crowd Cheers</span>
+              <span class="stat-sub">Fan Support</span>
+            </div>
+            <span class="stat-value" id="winCheers">—</span>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-left">
+              <span class="stat-label">Runner-Up</span>
+              <span class="stat-sub" id="runnerName">Red Mustang</span>
+            </div>
+            <span class="stat-value" id="runnerScore">—</span>
+          </div>
+        </div>
+
+        <button class="celebrate-btn" onclick="event.stopPropagation(); launchBurst();">
+          🎉 Celebrate Victory
         </button>
       </div>
     </section>
   </main>
 
-  <div class="secret-toast" id="secretToast">Official View Unlocked</div>
-
-  <footer>
-    <div class="bars-grid">
-      <div class="bar-group">
-        <div class="bar-header">
-          <span>Official Points</span>
-          <span id="pointsPctLabel">??? — ???</span>
-        </div>
-        <div class="momentum-track">
-          <div class="bar-gold" id="barGold"></div>
-          <div class="bar-red" id="barRed"></div>
-        </div>
-      </div>
-      <div class="bar-group">
-        <div class="bar-header">
-          <span>Crowd Cheer Battle</span>
-          <span id="cheersPctLabel">50% — 50%</span>
-        </div>
-        <div class="momentum-track">
-          <div class="bar-gold" id="cheerBarGold"></div>
-          <div class="bar-red" id="cheerBarRed"></div>
-        </div>
-      </div>
-    </div>
-    <div class="footer-meta">
-      <span id="syncText">Connecting to live sheet...</span>
-      <span class="desktop-hint">Shortcuts: [T] Theme • [F] Fullscreen</span>
-    </div>
-  </footer>
+  <footer>Jazba '26 • Victory Celebration</footer>
 
   <script>
-    var mysteryMode = true;
-    var lastSheetReveal = null;
+    var API_URL = 'https://script.google.com/macros/s/AKfycbzffZFzQaA89s5pbrtFKxHdnZWgHpS_ovj2HUp8yW3hbFrJErQy3-nLk3f-RVK3kLUE/exec';
 
-    var boot = window.BOOT_DATA || {};
-    var API_URL = boot.apiUrl || 'https://script.google.com/macros/s/AKfycbzffZFzQaA89s5pbrtFKxHdnZWgHpS_ovj2HUp8yW3hbFrJErQy3-nLk3f-RVK3kLUE/exec';
+    /* ================= THEME TOGGLE (DARK / LIGHT) ================= */
+    var currentTheme = 'dark';
 
-    /* ================= LOCAL KEYBOARD OVERRIDE ('M') ================= */
-    var toastTimer = null;
-    var lastData = null;
-
-    function showToast(msg) {
-      var el = document.getElementById('secretToast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() {
-        el.classList.remove('show');
-      }, 1600);
+    function applyTheme(theme) {
+      currentTheme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      document.getElementById('metaThemeColor').setAttribute(
+        'content',
+        currentTheme === 'light' ? '#fffbeb' : '#090b10'
+      );
+      document.getElementById('themeBtn').textContent =
+        currentTheme === 'light' ? '☾ Dark' : '☀ Light';
     }
 
-    function runSlotReveal(el, finalNum, duration) {
-      duration = duration || 750;
-      var str = String(Math.round(Number(finalNum) || 0));
-      var len = str.length;
-      var startTime = performance.now();
-
-      function tick(now) {
-        var progress = Math.min((now - startTime) / duration, 1);
-        if (progress < 1) {
-          var fake = '';
-          for (var i = 0; i < len; i++) {
-            fake += Math.floor(Math.random() * 10);
-          }
-          el.innerHTML = '<span class="score-clear">' + fake + '</span>';
-          requestAnimationFrame(tick);
-        } else {
-          el.innerHTML = '<span class="score-clear">' + str + '</span>';
-        }
-      }
-      requestAnimationFrame(tick);
-    }
-
-    function toggleMysteryMode(silent) {
-      mysteryMode = !mysteryMode;
-
-      if (!silent) {
-        showToast(mysteryMode ? 'Mystery Mode Active' : 'Official View Unlocked');
-      }
-
-      if (!mysteryMode && lastData) {
-        runSlotReveal(document.getElementById('scoreA'), lastData.scoreA, 750);
-        runSlotReveal(document.getElementById('scoreB'), lastData.scoreB, 900);
-        flashCard('cardA');
-        flashCard('cardB');
-        renderStatusAndBars(lastData);
-      } else if (lastData) {
-        renderScores(lastData);
-      }
-    }
-
-    /* ================= THEME ENGINE (AUTO / LIGHT / DARK / INVERTED B&W TV) ================= */
-    var THEME_ORDER = ['auto', 'light', 'dark', 'bw'];
-    var THEME_LABELS = {
-      auto: '◐ Auto',
-      light: '☀ Light',
-      dark: '☾ Dark',
-      bw: '◑ B&W TV'
-    };
-    var THEME_META_COLORS = {
-      dark: '#0b0d12',
-      light: '#eef2f7',
-      bw: '#ffffff'
-    };
-
-    var selectedThemeMode = 'auto';
-    var systemLightQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-
-    function getResolvedTheme(mode) {
-      if (mode === 'auto') {
-        return (systemLightQuery && systemLightQuery.matches) ? 'light' : 'dark';
-      }
-      return mode;
-    }
-
-    function applyTheme(mode) {
-      selectedThemeMode = THEME_ORDER.indexOf(mode) !== -1 ? mode : 'auto';
-      var resolved = getResolvedTheme(selectedThemeMode);
-
-      document.documentElement.setAttribute('data-theme', resolved);
-
-      var metaTag = document.getElementById('metaThemeColor');
-      if (metaTag) {
-        metaTag.setAttribute('content', THEME_META_COLORS[resolved] || '#0b0d12');
-      }
-
-      var btn = document.getElementById('themeBtn');
-      if (btn) {
-        btn.textContent = THEME_LABELS[selectedThemeMode];
-      }
-
-      var icons = document.querySelectorAll('.cheer-icon');
-      for (var i = 0; i < icons.length; i++) {
-        icons[i].textContent = (resolved === 'bw') ? '⚡' : '🔥';
-      }
-    }
-
-    function cycleTheme() {
-      var idx = THEME_ORDER.indexOf(selectedThemeMode);
-      var next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
-      try { localStorage.setItem('jazba26_theme', next); } catch (e) {}
-      applyTheme(next);
+    function toggleTheme() {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
     }
 
     (function initTheme() {
-      var urlMode = null;
       try {
         var params = new URLSearchParams(window.location.search);
-        urlMode = params.get('theme');
-      } catch (e) {}
-
-      var savedMode = null;
-      try {
-        savedMode = localStorage.getItem('jazba26_theme');
-      } catch (e) {}
-
-      applyTheme(urlMode || savedMode || 'auto');
-
-      if (systemLightQuery) {
-        var onSystemChange = function() {
-          if (selectedThemeMode === 'auto') applyTheme('auto');
-        };
-        if (systemLightQuery.addEventListener) {
-          systemLightQuery.addEventListener('change', onSystemChange);
-        } else if (systemLightQuery.addListener) {
-          systemLightQuery.addListener(onSystemChange);
+        if (params.get('theme') === 'light') {
+          applyTheme('light');
+          return;
         }
-      }
+      } catch (e) {}
+      applyTheme('dark');
     })();
 
-    /* ================= LIVE SCORE & CHEER ENGINE ================= */
-    var currentA = null;
-    var currentB = null;
-    var serverCheersA = 0;
-    var serverCheersB = 0;
+    /* ================= LOOPING CONFETTI ENGINE ================= */
+    var canvas = document.getElementById('confettiCanvas');
+    var ctx = canvas.getContext('2d');
+    var W = 0;
+    var H = 0;
 
-    var pendingA = 0;
-    var pendingB = 0;
-    var inFlightA = 0;
-    var inFlightB = 0;
-    var flushTimer = null;
+    var PALETTE = [
+      '#FDE047', // Bright Gold
+      '#F59E0B', // Royal Gold
+      '#FFFBEB', // Warm White Sparkle
+      '#FBBF24', // Amber Gold
+      '#D97706', // Deep Foil Gold
+      '#FFFFFF'  // Pure Glint
+    ];
 
-    var comboCountA = 0;
-    var comboCountB = 0;
-    var comboTimerA = null;
-    var comboTimerB = null;
+    var ambientPieces = [];
+    var burstPieces = [];
 
-    function formatNum(n) {
-      return Number(n || 0).toLocaleString();
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
     }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
 
-    function formatScoreHTML(val) {
-      var str = String(Math.round(Number(val) || 0));
-      if (!mysteryMode) {
-        return '<span class="score-clear">' + str + '</span>';
-      }
-      var hiddenLen = Math.min(2, str.length);
-      var visiblePart = str.slice(2);
-      var tiles = '';
-      for (var i = 0; i < hiddenLen; i++) {
-        tiles += '<span class="mystery-tile"><span class="mystery-q">?</span></span>';
-      }
-      return tiles + (visiblePart ? '<span class="score-clear">' + visiblePart + '</span>' : '');
-    }
-
-    function animateNumber(el, start, end, duration) {
-      duration = duration || 650;
-      if (start === end) {
-        el.innerHTML = formatScoreHTML(end);
-        return;
-      }
-      var startTime = performance.now();
-      function update(now) {
-        var progress = Math.min((now - startTime) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        var val = Math.round(start + (end - start) * eased);
-        el.innerHTML = formatScoreHTML(val);
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        } else {
-          el.innerHTML = formatScoreHTML(end);
-        }
-      }
-      requestAnimationFrame(update);
-    }
-
-    function flashCard(cardId) {
-      var card = document.getElementById(cardId);
-      card.classList.remove('flash');
-      void card.offsetWidth;
-      card.classList.add('flash');
-      setTimeout(function() { card.classList.remove('flash'); }, 550);
-    }
-
-    function spawnParticle(cardId, house) {
-      var card = document.getElementById(cardId);
-      var resolved = getResolvedTheme(selectedThemeMode);
-      var icons = (resolved === 'bw')
-        ? ['+1', '⚡', '★', '+1']
-        : (house === 'A' ? ['🔥', '⚡', '🏆', '+1'] : ['🔥', '💥', '❤️', '+1']);
-      var icon = icons[Math.floor(Math.random() * icons.length)];
-      var el = document.createElement('div');
-      el.className = 'float-particle';
-      el.textContent = icon;
-      el.style.color = 'var(--' + (house === 'A' ? 'gold' : 'red') + '-particle)';
-      el.style.left = (20 + Math.random() * 60) + '%';
-      el.style.bottom = '18%';
-      card.appendChild(el);
-      setTimeout(function() { el.remove(); }, 860);
-    }
-
-    function updateCheerUI() {
-      var dispA = serverCheersA + pendingA + inFlightA;
-      var dispB = serverCheersB + pendingB + inFlightB;
-
-      document.getElementById('cheersA').textContent = formatNum(dispA);
-      document.getElementById('cheersB').textContent = formatNum(dispB);
-
-      var totalCheers = dispA + dispB;
-      var cheerPctA = totalCheers === 0 ? 50 : Math.round((dispA / totalCheers) * 100);
-      var cheerPctB = 100 - cheerPctA;
-
-      document.getElementById('cheerBarGold').style.width = cheerPctA + '%';
-      document.getElementById('cheerBarRed').style.width = cheerPctB + '%';
-      document.getElementById('cheersPctLabel').textContent = cheerPctA + '% — ' + cheerPctB + '%';
-    }
-
-    function renderStatusAndBars(data) {
-      var statusA = document.getElementById('statusA');
-      var statusB = document.getElementById('statusB');
-
-      if (mysteryMode) {
-        statusA.style.display = 'none';
-        statusB.style.display = 'none';
-        document.getElementById('barGold').style.width = '50%';
-        document.getElementById('barRed').style.width = '50%';
-        document.getElementById('pointsPctLabel').textContent = '??? — ???';
-      } else {
-        statusA.style.display = '';
-        statusB.style.display = '';
-        var diff = Math.abs(data.scoreA - data.scoreB);
-
-        statusA.classList.remove('leading');
-        statusB.classList.remove('leading');
-
-        if (data.scoreA > data.scoreB) {
-          statusA.textContent = 'LEADING BY ' + diff + ' PTS';
-          statusA.classList.add('leading');
-          statusB.textContent = 'TRAILING BY ' + diff + ' PTS';
-        } else if (data.scoreB > data.scoreA) {
-          statusB.textContent = 'LEADING BY ' + diff + ' PTS';
-          statusB.classList.add('leading');
-          statusA.textContent = 'TRAILING BY ' + diff + ' PTS';
-        } else {
-          statusA.textContent = 'SCORES TIED';
-          statusB.textContent = 'SCORES TIED';
-        }
-
-        var total = data.scoreA + data.scoreB;
-        var pctA = total === 0 ? 50 : Math.round((data.scoreA / total) * 100);
-        var pctB = 100 - pctA;
-        document.getElementById('barGold').style.width = pctA + '%';
-        document.getElementById('barRed').style.width = pctB + '%';
-        document.getElementById('pointsPctLabel').textContent = pctA + '% — ' + pctB + '%';
-      }
-    }
-
-    function renderScores(data) {
-      if (!data || data.error) {
-        document.getElementById('syncText').textContent =
-          'Error: ' + (data ? data.error : 'No data');
-        return;
-      }
-
-      lastData = data;
-
-      // Sync visibility with DashBoard!B10 (true = visible, anything else = hidden)
-      var sheetReveal = Boolean(data.reveal);
-      var triggeredSlotReveal = false;
-
-      if (lastSheetReveal === null) {
-        lastSheetReveal = sheetReveal;
-        mysteryMode = !sheetReveal;
-      } else if (sheetReveal !== lastSheetReveal) {
-        lastSheetReveal = sheetReveal;
-        var wasHidden = mysteryMode;
-        mysteryMode = !sheetReveal;
-        if (wasHidden && !mysteryMode) {
-          triggeredSlotReveal = true;
-        }
-      }
-
-      document.getElementById('nameA').textContent = data.teamA;
-      document.getElementById('nameB').textContent = data.teamB;
-
-      var elA = document.getElementById('scoreA');
-      var elB = document.getElementById('scoreB');
-
-      if (triggeredSlotReveal) {
-        runSlotReveal(elA, data.scoreA, 750);
-        runSlotReveal(elB, data.scoreB, 900);
-        flashCard('cardA');
-        flashCard('cardB');
-      } else if (currentA === null) {
-        elA.innerHTML = formatScoreHTML(data.scoreA);
-        elB.innerHTML = formatScoreHTML(data.scoreB);
-      } else {
-        if (data.scoreA !== currentA) {
-          animateNumber(elA, currentA, data.scoreA);
-          flashCard('cardA');
-        } else {
-          elA.innerHTML = formatScoreHTML(data.scoreA);
-        }
-
-        if (data.scoreB !== currentB) {
-          animateNumber(elB, currentB, data.scoreB);
-          flashCard('cardB');
-        } else {
-          elB.innerHTML = formatScoreHTML(data.scoreB);
-        }
-      }
-
-      currentA = data.scoreA;
-      currentB = data.scoreB;
-
-      if (typeof data.cheersA === 'number') {
-        serverCheersA = Math.max(serverCheersA, data.cheersA);
-      }
-      if (typeof data.cheersB === 'number') {
-        serverCheersB = Math.max(serverCheersB, data.cheersB);
-      }
-      updateCheerUI();
-      renderStatusAndBars(data);
-
-      var nowStr = new Date().toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      });
-      document.getElementById('syncText').textContent = 'Last synced: ' + nowStr;
-    }
-
-    function tapCheer(house) {
-      if (navigator.vibrate) {
-        try { navigator.vibrate(12); } catch (e) {}
-      }
-
-      if (house === 'A') {
-        pendingA++;
-        comboCountA++;
-        flashCard('cardA');
-        spawnParticle('cardA', 'A');
-        var tagA = document.getElementById('comboA');
-        if (comboCountA >= 2) {
-          tagA.textContent = comboCountA >= 10 ? comboCountA + 'X ON FIRE!' : comboCountA + 'X COMBO!';
-          tagA.classList.add('active');
-        }
-        clearTimeout(comboTimerA);
-        comboTimerA = setTimeout(function() {
-          comboCountA = 0;
-          tagA.classList.remove('active');
-        }, 1200);
-      } else {
-        pendingB++;
-        comboCountB++;
-        flashCard('cardB');
-        spawnParticle('cardB', 'B');
-        var tagB = document.getElementById('comboB');
-        if (comboCountB >= 2) {
-          tagB.textContent = comboCountB >= 10 ? comboCountB + 'X ON FIRE!' : comboCountB + 'X COMBO!';
-          tagB.classList.add('active');
-        }
-        clearTimeout(comboTimerB);
-        comboTimerB = setTimeout(function() {
-          comboCountB = 0;
-          tagB.classList.remove('active');
-        }, 1200);
-      }
-
-      updateCheerUI();
-
-      if (!flushTimer) {
-        flushTimer = setTimeout(flushCheers, 1200);
-      }
-    }
-
-    window.handleCheerAckA = function(data) {
-      inFlightA = 0;
-      renderScores(data);
-    };
-
-    window.handleCheerAckB = function(data) {
-      inFlightB = 0;
-      renderScores(data);
-    };
-
-    function sendCheerBatch(house, count) {
-      var cbName = house === 'A' ? 'handleCheerAckA' : 'handleCheerAckB';
-      var scriptId = 'cheer-req-' + house + '-' + Date.now();
-      var s = document.createElement('script');
-      s.id = scriptId;
-      s.src = API_URL + '?action=cheer&house=' + house + '&count=' + count +
-              '&callback=' + cbName + '&t=' + Date.now();
-      s.onload = s.onerror = function() {
-        setTimeout(function() {
-          var el = document.getElementById(scriptId);
-          if (el) el.remove();
-        }, 500);
+    function createAmbientPiece(randomY) {
+      var shapes = ['rect', 'rect', 'ribbon', 'star'];
+      return {
+        x: Math.random() * W,
+        y: randomY ? Math.random() * H : -20 - Math.random() * 80,
+        w: 7 + Math.random() * 8,
+        h: 4 + Math.random() * 5,
+        color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+        shape: shapes[Math.floor(Math.random() * shapes.length)],
+        vy: 1.3 + Math.random() * 2.1,
+        vx: (Math.random() - 0.5) * 1.1,
+        swayAmp: 0.6 + Math.random() * 1.2,
+        swayFreq: 0.015 + Math.random() * 0.025,
+        phase: Math.random() * Math.PI * 2,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.1,
+        tilt: Math.random() * Math.PI * 2,
+        tiltSpeed: 0.04 + Math.random() * 0.06
       };
-      document.body.appendChild(s);
     }
 
-    function flushCheers() {
-      flushTimer = null;
-
-      if (pendingA > 0 && inFlightA === 0) {
-        var sendA = Math.min(30, pendingA);
-        pendingA -= sendA;
-        inFlightA = sendA;
-        sendCheerBatch('A', sendA);
-      }
-
-      if (pendingB > 0 && inFlightB === 0) {
-        var sendB = Math.min(30, pendingB);
-        pendingB -= sendB;
-        inFlightB = sendB;
-        sendCheerBatch('B', sendB);
-      }
-
-      if (pendingA > 0 || pendingB > 0) {
-        flushTimer = setTimeout(flushCheers, 1200);
+    function initConfetti() {
+      var count = W < 640 ? 75 : 130;
+      ambientPieces = [];
+      for (var i = 0; i < count; i++) {
+        ambientPieces.push(createAmbientPiece(true));
       }
     }
 
-    window.handleLiveScores = function(data) {
-      renderScores(data);
+    function launchBurst() {
+      if (navigator.vibrate) {
+        try { navigator.vibrate([20, 30, 20]); } catch (e) {}
+      }
+
+      var perSide = W < 640 ? 22 : 36;
+      for (var side = 0; side < 2; side++) {
+        var originX = side === 0 ? W * 0.15 : W * 0.85;
+        var originY = H * 0.88;
+        for (var i = 0; i < perSide; i++) {
+          var spread = (Math.random() - 0.5) * 0.95;
+          var baseAngle = side === 0 ? -Math.PI * 0.36 : -Math.PI * 0.64;
+          var angle = baseAngle + spread;
+          var speed = (H * 0.016) + Math.random() * (H * 0.014);
+
+          burstPieces.push({
+            x: originX,
+            y: originY,
+            w: 8 + Math.random() * 7,
+            h: 5 + Math.random() * 4,
+            color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+            shape: Math.random() < 0.25 ? 'star' : 'rect',
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: 0.34,
+            drag: 0.985,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.18,
+            tilt: Math.random() * Math.PI * 2,
+            tiltSpeed: 0.08 + Math.random() * 0.08,
+            alpha: 1,
+            decay: 0.008 + Math.random() * 0.006
+          });
+        }
+      }
+    }
+
+    function drawStar(c, r) {
+      c.beginPath();
+      for (var i = 0; i < 4; i++) {
+        var outerAngle = (i * Math.PI) / 2;
+        var innerAngle = outerAngle + Math.PI / 4;
+        if (i === 0) {
+          c.moveTo(Math.cos(outerAngle) * r, Math.sin(outerAngle) * r);
+        } else {
+          c.lineTo(Math.cos(outerAngle) * r, Math.sin(outerAngle) * r);
+        }
+        c.lineTo(Math.cos(innerAngle) * (r * 0.35), Math.sin(innerAngle) * (r * 0.35));
+      }
+      c.closePath();
+      c.fill();
+    }
+
+    function drawPiece(p, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      var flutter = Math.cos(p.tilt);
+      ctx.scale(1, Math.max(0.22, Math.abs(flutter)));
+      ctx.fillStyle = p.color;
+
+      if (p.shape === 'star') {
+        drawStar(ctx, p.w * 0.72);
+      } else if (p.shape === 'ribbon') {
+        ctx.fillRect(-p.w * 0.75, -p.h * 0.3, p.w * 1.5, p.h * 0.6);
+      } else {
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      }
+      ctx.restore();
+    }
+
+    function loopConfetti() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Continuous looping shower
+      for (var i = 0; i < ambientPieces.length; i++) {
+        var p = ambientPieces[i];
+        p.phase += p.swayFreq;
+        p.x += p.vx + Math.sin(p.phase) * p.swayAmp;
+        p.y += p.vy;
+        p.angle += p.spin;
+        p.tilt += p.tiltSpeed;
+
+        if (p.x < -20) p.x = W + 20;
+        if (p.x > W + 20) p.x = -20;
+
+        // Loop back to top seamlessly
+        if (p.y > H + 20) {
+          ambientPieces[i] = createAmbientPiece(false);
+        }
+
+        drawPiece(p, 0.92);
+      }
+
+      // Celebratory bursts
+      for (var j = burstPieces.length - 1; j >= 0; j--) {
+        var b = burstPieces[j];
+        b.vx *= b.drag;
+        b.vy = b.vy * b.drag + b.gravity;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.angle += b.spin;
+        b.tilt += b.tiltSpeed;
+        b.alpha -= b.decay;
+
+        if (b.alpha <= 0 || b.y > H + 40) {
+          burstPieces.splice(j, 1);
+        } else {
+          drawPiece(b, b.alpha);
+        }
+      }
+
+      requestAnimationFrame(loopConfetti);
+    }
+
+    initConfetti();
+    loopConfetti();
+    setTimeout(launchBurst, 350);
+    setInterval(launchBurst, 5000);
+
+    /* ================= LIVE SHEET SCORES SYNC ================= */
+    window.handleChampionData = function(data) {
+      if (!data || data.error) return;
+
+      var nameA = data.teamA || 'Golden Stallion';
+      var nameB = data.teamB || 'Red Mustang';
+      var scoreA = Number(data.scoreA) || 0;
+      var scoreB = Number(data.scoreB) || 0;
+      var cheersA = Number(data.cheersA) || 0;
+
+      document.getElementById('winnerTitle').textContent = nameA.toUpperCase();
+      document.getElementById('winScore').textContent = scoreA.toLocaleString();
+      document.getElementById('winCheers').textContent = cheersA.toLocaleString();
+      document.getElementById('runnerName').textContent = nameB;
+      document.getElementById('runnerScore').textContent = scoreB.toLocaleString();
+
+      var diff = scoreA - scoreB;
+      if (diff > 0) {
+        document.getElementById('marginLabel').textContent = 'Won by ' + diff + ' Pts';
+      } else {
+        document.getElementById('marginLabel').textContent = 'Champions';
+      }
     };
 
-    function pollScores() {
-      var oldAs = document.getElementById('as-poll');
-      if (oldAs) oldAs.remove();
-      var asScript = document.createElement('script');
-      asScript.id = 'as-poll';
-      asScript.src = API_URL + '?callback=handleLiveScores&t=' + Date.now();
-      document.body.appendChild(asScript);
+    function fetchFinalStats() {
+      var old = document.getElementById('champ-poll');
+      if (old) old.remove();
+      var s = document.createElement('script');
+      s.id = 'champ-poll';
+      s.src = API_URL + '?callback=handleChampionData&t=' + Date.now();
+      document.body.appendChild(s);
     }
 
     function toggleFullscreen() {
@@ -1496,16 +786,11 @@
     document.addEventListener('keydown', function(e) {
       var key = e.key.toLowerCase();
       if (key === 'f') toggleFullscreen();
-      if (key === 't') cycleTheme();
-      if (key === 'm') toggleMysteryMode(false);
+      if (key === 't') toggleTheme();
+      if (key === ' ') launchBurst();
     });
 
-    if (boot.initial) {
-      renderScores(boot.initial);
-    }
-
-    pollScores();
-    setInterval(pollScores, 3000);
+    fetchFinalStats();
   </script>
 </body>
 </html>
