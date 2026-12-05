@@ -337,8 +337,6 @@
 
     .event-title {
       text-align: center;
-      touch-action: manipulation;
-      cursor: default;
     }
 
     .event-title h1 {
@@ -686,8 +684,6 @@
       color: var(--vs-text);
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
       z-index: 5;
-      touch-action: manipulation;
-      cursor: default;
     }
 
     [data-theme="bw"] .vs-badge {
@@ -946,7 +942,7 @@
         <span>LIVE</span>
       </div>
     </div>
-    <div class="event-title" onclick="handleSecretTap()">
+    <div class="event-title">
       <h1>Jazba '26</h1>
       <p>House Championship</p>
     </div>
@@ -973,7 +969,7 @@
       </div>
     </section>
 
-    <div class="vs-badge" onclick="handleSecretTap()">VS</div>
+    <div class="vs-badge">VS</div>
 
     <section class="team-card red" id="cardB">
       <div class="top-bar"></div>
@@ -1024,16 +1020,13 @@
   </footer>
 
   <script>
-    // Change DEFAULT_MYSTERY_MODE to false tomorrow to permanently reveal scores for everyone
-    var DEFAULT_MYSTERY_MODE = true;
-    var mysteryMode = DEFAULT_MYSTERY_MODE;
+    var mysteryMode = true;
+    var lastSheetReveal = null;
 
     var boot = window.BOOT_DATA || {};
     var API_URL = boot.apiUrl || 'https://script.google.com/macros/s/AKfycbzffZFzQaA89s5pbrtFKxHdnZWgHpS_ovj2HUp8yW3hbFrJErQy3-nLk3f-RVK3kLUE/exec';
 
-    /* ================= SECRET OFFICIAL REVEAL (5 TAPS / KEY 'M' / ?reveal=1) ================= */
-    var secretTapCount = 0;
-    var secretTapTimer = null;
+    /* ================= LOCAL KEYBOARD OVERRIDE ('M') ================= */
     var toastTimer = null;
     var lastData = null;
 
@@ -1072,13 +1065,6 @@
 
     function toggleMysteryMode(silent) {
       mysteryMode = !mysteryMode;
-      try {
-        sessionStorage.setItem('jazba26_official_reveal', mysteryMode ? '0' : '1');
-      } catch (e) {}
-
-      if (navigator.vibrate) {
-        try { navigator.vibrate([25, 40, 25]); } catch (e) {}
-      }
 
       if (!silent) {
         showToast(mysteryMode ? 'Mystery Mode Active' : 'Official View Unlocked');
@@ -1094,37 +1080,6 @@
         renderScores(lastData);
       }
     }
-
-    function handleSecretTap() {
-      secretTapCount++;
-      clearTimeout(secretTapTimer);
-
-      if (secretTapCount >= 5) {
-        secretTapCount = 0;
-        toggleMysteryMode(false);
-        return;
-      }
-
-      secretTapTimer = setTimeout(function() {
-        secretTapCount = 0;
-      }, 1800);
-    }
-
-    (function initSecretMode() {
-      try {
-        var params = new URLSearchParams(window.location.search);
-        if (params.get('reveal') === '1' || params.get('official') === '1') {
-          mysteryMode = false;
-          return;
-        }
-      } catch (e) {}
-
-      try {
-        if (sessionStorage.getItem('jazba26_official_reveal') === '1') {
-          mysteryMode = false;
-        }
-      } catch (e) {}
-    })();
 
     /* ================= THEME ENGINE (AUTO / LIGHT / DARK / INVERTED B&W TV) ================= */
     var THEME_ORDER = ['auto', 'light', 'dark', 'bw'];
@@ -1351,13 +1306,34 @@
 
       lastData = data;
 
+      // Sync visibility with DashBoard!B10 (true = visible, anything else = hidden)
+      var sheetReveal = Boolean(data.reveal);
+      var triggeredSlotReveal = false;
+
+      if (lastSheetReveal === null) {
+        lastSheetReveal = sheetReveal;
+        mysteryMode = !sheetReveal;
+      } else if (sheetReveal !== lastSheetReveal) {
+        lastSheetReveal = sheetReveal;
+        var wasHidden = mysteryMode;
+        mysteryMode = !sheetReveal;
+        if (wasHidden && !mysteryMode) {
+          triggeredSlotReveal = true;
+        }
+      }
+
       document.getElementById('nameA').textContent = data.teamA;
       document.getElementById('nameB').textContent = data.teamB;
 
       var elA = document.getElementById('scoreA');
       var elB = document.getElementById('scoreB');
 
-      if (currentA === null) {
+      if (triggeredSlotReveal) {
+        runSlotReveal(elA, data.scoreA, 750);
+        runSlotReveal(elB, data.scoreB, 900);
+        flashCard('cardA');
+        flashCard('cardB');
+      } else if (currentA === null) {
         elA.innerHTML = formatScoreHTML(data.scoreA);
         elB.innerHTML = formatScoreHTML(data.scoreB);
       } else {
